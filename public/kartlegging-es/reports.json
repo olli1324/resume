@@ -1,0 +1,418 @@
+[
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/Gruppe 1 - rapport minisyretest.pdf",
+    "title": "Kivo",
+    "caseId": "year2026-kivo",
+    "syretest": "Minisyretest",
+    "group": 1
+  },
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/Gruppe 3 - rapport minisyretest .pdf",
+    "title": "Dokumentasjon av eksisterende bygg",
+    "caseId": "year2026-byggdokumentasjon",
+    "syretest": "Minisyretest",
+    "group": 3
+  },
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/Gruppe 4 - rapport minisyretest.pdf",
+    "title": "Logicar / Latsabben",
+    "caseId": "year2026-logicar-latsabben",
+    "syretest": "Minisyretest",
+    "group": 4
+  },
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/Gruppe 5 - rapport minisyretest.pdf",
+    "title": "Motstrøm",
+    "caseId": "year2026-motstrom",
+    "syretest": "Minisyretest",
+    "group": 5
+  },
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/Gruppe 6 - Rapport Minisyretest.pdf",
+    "title": "Rekruttering til forskningsstudier",
+    "caseId": "year2026-forskningsrekruttering",
+    "syretest": "Minisyretest",
+    "group": 6
+  },
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/Gruppe 7-rapport minisyretest.pdf",
+    "title": "Integrasjon av internasjonale studenter",
+    "caseId": "year2026-studentintegrasjon",
+    "syretest": "Minisyretest",
+    "group": 7
+  },
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/gruppe 8 - rapport minisyretest.pdf",
+    "title": "Gjenbrukbar beskyttelsespose ved flytting",
+    "caseId": "year2026-beskyttelsespose",
+    "syretest": "Minisyretest",
+    "group": 8
+  },
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/Gruppe 9 - rapport minisyretest.pdf",
+    "title": "Lokal kommunikasjon ved fiberbrudd",
+    "caseId": "year2026-lokal-kommunikasjon",
+    "syretest": "Minisyretest",
+    "group": 9
+  },
+  {
+    "file": "01 Syretester/Minisyretest/Rapport/Gruppe-2-rapport minisyretest.pdf",
+    "title": "Skvis",
+    "caseId": "year2026-skvis",
+    "syretest": "Minisyretest",
+    "group": 2
+  },
+  {
+    "file": "01 Syretester/Syretest 1/Rapporter/Gruppe 1 - rapport syretest 1.pdf",
+    "title": "Journalføring i luftambulansen",
+    "caseId": "year2026-luftambulansejournal",
+    "syretest": "Syretest 1",
+    "group": 1
+  },
+  {
+    "file": "01 Syretester/Syretest 1/Rapporter/Gruppe 2 - Rapport Syretest 1.pdf",
+    "title": "SALLY",
+    "caseId": "year2026-sally",
+    "syretest": "Syretest 1",
+    "group": 2
+  },
+  {
+    "file": "01 Syretester/Syretest 1/Rapporter/Gruppe 3 - rapport syretest 1.pdf",
+    "title": "freeHer",
+    "caseId": "year2026-freeher",
+    "syretest": "Syretest 1",
+    "group": 3
+  },
+  {
+    "file": "01 Syretester/Syretest 1/Rapporter/Gruppe 4 - rapport syretest 1.pdf",
+    "title": "Clean the Cup",
+    "caseId": "year2026-clean-the-cup",
+    "syretest": "Syretest 1",
+    "group": 4
+  },
+  {
+    "file": "01 Syretester/Syretest 1/Rapporter/Gruppe 5-rapport syretest 1.pdf",
+    "title": "turgAIden",
+    "caseId": "year2026-turgaiden",
+    "syretest": "Syretest 1",
+    "group": 5
+  },
+  {
+    "file": "01 Syretester/Syretest 1/Rapporter/Gruppe 7 - rapport syretest 1.pdf",
+    "title": "Fitted",
+    "caseId": "year2026-fitted",
+    "syretest": "Syretest 1",
+    "group": 7
+  },
+  {
+    "file": "01 Syretester/Syretest 1/Rapporter/Gruppe 8 - rapport syretest 1.pdf",
+    "title": "Praksisprofil",
+    "caseId": "year2026-praksisprofil",
+    "syretest": "Syretest 1",
+    "group": 8
+  },
+  {
+    "file": "01 Syretester/Syretest 1/Rapporter/Gruppe 9 - Rapport Syretest 1 .pdf",
+    "title": "GreenLens",
+    "caseId": "year2026-greenlens",
+    "syretest": "Syretest 1",
+    "group": 9
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 1-rapport syretest 2.pdf",
+    "title": "Kalkylator for datasenterprosjekter",
+    "caseId": "year2026-kalkylator",
+    "syretest": "Syretest 2",
+    "group": 1
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 2 - Rapport Syretest 2.pdf",
+    "title": "Morfish",
+    "caseId": "induct-322129",
+    "syretest": "Syretest 2",
+    "group": 2
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 3 -Rapport Syretest 2.pdf",
+    "title": "WetWorks",
+    "caseId": "induct-322107",
+    "syretest": "Syretest 2",
+    "group": 3,
+    "versionOf": "WetWorks · Syretest 2 · gruppe 3"
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 3- Rapport Syretest 2-oppdatert.pdf",
+    "title": "WetWorks",
+    "caseId": "induct-322107",
+    "syretest": "Syretest 2",
+    "group": 3,
+    "versionOf": "WetWorks · Syretest 2 · gruppe 3"
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 4 - rapport syretest 2.pdf",
+    "title": "Eierskifte i små bedrifter",
+    "caseId": "year2026-eierskifte",
+    "syretest": "Syretest 2",
+    "group": 4
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 5 - repport syretest 2.pdf",
+    "title": "Punktreparasjon av vannledninger",
+    "caseId": "induct-322197",
+    "syretest": "Syretest 2",
+    "group": 5
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 6 - rapport syretest 2 .pdf",
+    "title": "Sensorbasert tilstandsovervåkning av flyplassgjerder",
+    "caseId": "induct-322099",
+    "syretest": "Syretest 2",
+    "group": 6
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 7 - rapport syretest 2.pdf",
+    "title": "Wrasse",
+    "caseId": "year2026-wrasse",
+    "syretest": "Syretest 2",
+    "group": 7
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 8 - Rapport Syretest 2.pdf",
+    "title": "Ombruk av byggematerialer",
+    "caseId": "year2026-ombruksmaterialer",
+    "syretest": "Syretest 2",
+    "group": 8
+  },
+  {
+    "file": "01 Syretester/Syretest 2/Rapport/Gruppe 9 - rapport syretest 2.pdf",
+    "title": "EcoNox",
+    "caseId": "year2026-econox",
+    "syretest": "Syretest 2",
+    "group": 9
+  },
+  {
+    "file": "01 Syretester/Syretest 3/Rapporter/Gruppe 1 - Rapport Syretest 3.pdf",
+    "title": "AMbridge",
+    "caseId": "induct-322304",
+    "syretest": "Syretest 3",
+    "group": 1
+  },
+  {
+    "file": "01 Syretester/Syretest 3/Rapporter/Gruppe 2 - Rapport Syretest 3.pdf",
+    "title": "Flokk Robotics",
+    "caseId": "induct-322320",
+    "syretest": "Syretest 3",
+    "group": 2
+  },
+  {
+    "file": "01 Syretester/Syretest 3/Rapporter/Gruppe 3 - rapport syretest 3.pdf",
+    "title": "KI-kamera for kveiteoppdrett",
+    "caseId": "year2026-kveitekamera",
+    "syretest": "Syretest 3",
+    "group": 3
+  },
+  {
+    "file": "01 Syretester/Syretest 3/Rapporter/Gruppe 4 - Rapport Syretest 3.pdf.pdf",
+    "title": "Anvinn",
+    "caseId": "year2026-anvinn",
+    "syretest": "Syretest 3",
+    "group": 4
+  },
+  {
+    "file": "01 Syretester/Syretest 3/Rapporter/Gruppe 5 - Rapport Syretest 3.pdf",
+    "title": "ThrustIssues",
+    "caseId": "year2026-thrustissues",
+    "syretest": "Syretest 3",
+    "group": 5
+  },
+  {
+    "file": "01 Syretester/Syretest 3/Rapporter/Gruppe 6 - Rapport Syretest 3.pdf",
+    "title": "HydroSteel",
+    "caseId": "year2026-hydrosteel",
+    "syretest": "Syretest 3",
+    "group": 6
+  },
+  {
+    "file": "01 Syretester/Syretest 3/Rapporter/Gruppe 7- Rapport Syretest 3.pdf",
+    "title": "Heidrun",
+    "caseId": "year2026-heidrun",
+    "syretest": "Syretest 3",
+    "group": 7
+  },
+  {
+    "file": "01 Syretester/Syretest 3/Rapporter/Gruppe 8 - Rapport Syretest 3.pdf",
+    "title": "DigiMine",
+    "caseId": "year2026-digimine",
+    "syretest": "Syretest 3",
+    "group": 8
+  },
+  {
+    "file": "01 Syretester/Syretest 4 (CERN)/Rapporter/Gruppe 1 - Rapport Syretest 4.pdf",
+    "title": "Structured Laser Beam 2026",
+    "caseId": "induct-322541",
+    "syretest": "Syretest 4 (CERN)",
+    "group": 1
+  },
+  {
+    "file": "01 Syretester/Syretest 4 (CERN)/Rapporter/Gruppe 2 - Rapport Syretest 4.pdf",
+    "title": "Ultralight Carbon Coldplate",
+    "caseId": "induct-322546",
+    "syretest": "Syretest 4 (CERN)",
+    "group": 2
+  },
+  {
+    "file": "01 Syretester/Syretest 4 (CERN)/Rapporter/Gruppe 3 - Rapport Syretest 4.pdf",
+    "title": "Multi-Target FSI",
+    "caseId": "induct-322867",
+    "syretest": "Syretest 4 (CERN)",
+    "group": 3
+  },
+  {
+    "file": "01 Syretester/Syretest 4 (CERN)/Rapporter/Gruppe 4 - Rapport Syretest 4.pdf",
+    "title": "Remote Sensing Oscilloscope",
+    "caseId": "year2026-remote-sensing-oscilloscope",
+    "syretest": "Syretest 4 (CERN)",
+    "group": 4
+  },
+  {
+    "file": "01 Syretester/Syretest 4 (CERN)/Rapporter/Gruppe 5 - Rapport Syretest 4.pdf",
+    "title": "HelioSense – Accurate2A",
+    "caseId": "year2026-heliosense",
+    "syretest": "Syretest 4 (CERN)",
+    "group": 5
+  },
+  {
+    "file": "01 Syretester/Syretest 4 (CERN)/Rapporter/Gruppe 6 -  Rapport Syretest 4.pdf",
+    "title": "Single-frequency Raman-laser",
+    "caseId": "year2026-ramanlaser",
+    "syretest": "Syretest 4 (CERN)",
+    "group": 6
+  },
+  {
+    "file": "01 Syretester/Syretest 4 (CERN)/Rapporter/Gruppe 7 - Rapport Syretest 4.pdf",
+    "title": "I2PACL CO₂-kjøling",
+    "caseId": "year2026-i2pacl",
+    "syretest": "Syretest 4 (CERN)",
+    "group": 7
+  },
+  {
+    "file": "01 Syretester/Syretest 4 (CERN)/Rapporter/Gruppe 8- Rapport syretest 4.pdf.pdf",
+    "title": "AstroMesh",
+    "caseId": "induct-307641",
+    "syretest": "Syretest 4 (CERN)",
+    "group": 8
+  },
+  {
+    "file": "01 Syretester/Syretest 5/Rapporter/Syretest 5 - gruppe 2.pdf",
+    "title": "Playfinity",
+    "caseId": "year2026-playfinity",
+    "syretest": "Syretest 5",
+    "group": 2
+  },
+  {
+    "file": "01 Syretester/Syretest 5/Rapporter/Syretest 5 - Gruppe 7.pdf",
+    "title": "Tension Safe",
+    "caseId": "induct-322888",
+    "syretest": "Syretest 5",
+    "group": 7
+  },
+  {
+    "file": "01 Syretester/Syretest 5/Rapporter/Syretest 5 - Gruppe 8.pdf",
+    "title": "Salar Robotics",
+    "caseId": "induct-322869",
+    "syretest": "Syretest 5",
+    "group": 8
+  },
+  {
+    "file": "01 Syretester/Syretest 5/Rapporter/Syretest 5 Gruppe 4.pdf",
+    "title": "KÅLLI",
+    "caseId": "year2026-kalli",
+    "syretest": "Syretest 5",
+    "group": 4
+  },
+  {
+    "file": "01 Syretester/Syretest 5/Rapporter/Syretest 5-Gruppe-1.pdf",
+    "title": "etter5",
+    "caseId": "year2026-etter5",
+    "syretest": "Syretest 5",
+    "group": 1
+  },
+  {
+    "file": "01 Syretester/Syretest 5/Rapporter/Syretest-5-Gruppe-3.pdf",
+    "title": "Edaptic",
+    "caseId": "year2026-edaptic",
+    "syretest": "Syretest 5",
+    "group": 3
+  },
+  {
+    "file": "01 Syretester/Syretest 5/Rapporter/Syretest-5-Gruppe-5.pdf",
+    "title": "Logicar / Latsabben",
+    "caseId": "year2026-logicar-latsabben",
+    "syretest": "Syretest 5",
+    "group": 5
+  },
+  {
+    "file": "01 Syretester/Syretest 5/Rapporter/Syretest-5-gruppe-6 (1).pdf",
+    "title": "KIYO",
+    "caseId": "year2026-kiyo",
+    "syretest": "Syretest 5",
+    "group": 6
+  },
+  {
+    "file": "01 Syretester/Syretest 6/Rapporter/Gruppe 1 - Syretest 6 - Rapport.pdf",
+    "title": "KI-basert forretningsførsel",
+    "caseId": "year2026-forretningsforsel",
+    "syretest": "Syretest 6",
+    "group": 1
+  },
+  {
+    "file": "01 Syretester/Syretest 6/Rapporter/Gruppe 2 - Syretest 6 - Rapport.pdf",
+    "title": "Hauken – WiFi sensing",
+    "caseId": "induct-323007",
+    "syretest": "Syretest 6",
+    "group": 2
+  },
+  {
+    "file": "01 Syretester/Syretest 6/Rapporter/Gruppe 3 - Syretest 6 - Rapport.pdf",
+    "title": "AmmeBoksen",
+    "caseId": "year2026-ammeboksen",
+    "syretest": "Syretest 6",
+    "group": 3
+  },
+  {
+    "file": "01 Syretester/Syretest 6/Rapporter/Gruppe 5 - Syretest 6 - Rapport.pdf",
+    "title": "HAFMATA",
+    "caseId": "induct-323022",
+    "syretest": "Syretest 6",
+    "group": 5,
+    "note": "Filnavnet sier gruppe 5; rapportforsiden har uavklart gruppenummer."
+  },
+  {
+    "file": "01 Syretester/Syretest 6/Rapporter/Gruppe 6 - Syretest 6 - Rapport.pdf",
+    "title": "Foni",
+    "caseId": "year2026-foni",
+    "syretest": "Syretest 6",
+    "group": 6
+  },
+  {
+    "file": "01 Syretester/Syretest 6/Rapporter/Gruppe 7 - Syretest 6 - Rapport.pdf",
+    "title": "Kamskjellhøsting med undervannsrobot",
+    "caseId": "year2026-kamskjellrov",
+    "syretest": "Syretest 6",
+    "group": 7
+  },
+  {
+    "file": "01 Syretester/Syretest 6/Rapporter/Gruppe 8 - Syretest 6 - Rapport.pdf",
+    "title": "Blikk – tilknytning på vilkår",
+    "caseId": "year2026-blikk",
+    "syretest": "Syretest 6",
+    "group": 8
+  },
+  {
+    "file": "01 Syretester/Syretest 6/Rapporter/Gruppe 9 - Syretest 6 - Rapport.pdf",
+    "title": "Silent speech (2026)",
+    "caseId": "year2026-silent-speech",
+    "syretest": "Syretest 6",
+    "group": 9
+  }
+]

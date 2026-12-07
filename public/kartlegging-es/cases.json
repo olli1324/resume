@@ -1,0 +1,1440 @@
+[
+  {
+    "id": "induct-323007",
+    "name": "Hauken – WiFi sensing",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=323007",
+    "problem": "Eldre blir liggende etter fall når alarmen ikke bæres eller brukes. Andre segmenter hadde ofte gode alternativer.",
+    "solution": "Kamerafri fallvarsling med WiFi-sensing og egen sensorenhet i første pilot.",
+    "assessment": "B · Logg 19, 186 og 190 støtter problemet; logg 7 og 15 peker på feilalarmer og manglende uavhengig validering. Ingen pilot eller kjøpsforpliktelse. Krev test mot eksisterende radar/fallsensor før satsing.",
+    "source": "Rapport/vedlegg",
+    "grade": "B",
+    "reports": [
+      "Syretest 6 · gruppe 2"
+    ]
+  },
+  {
+    "id": "induct-323022",
+    "name": "HAFMATA",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=323022",
+    "problem": "Bemanningsgevinsten er liten når én person fortsatt må følge hvert fjernstyrte fartøy og systemene er leverandørspesifikke.",
+    "solution": "En felles operatørflate med avviksvarsling og dokumentasjon av arbeidsbelastning.",
+    "assessment": "B · Massterly ba om prosjektplan og trakk seg (K-50). Remota hadde vist interesse for et leverandøruavhengig lag, men var ikke spurt om pilot. Betalt pilot og tilgang til grensesnitt må komme før utvikling; godkjenning er egen risiko.",
+    "source": "Rapport/vedlegg",
+    "grade": "B",
+    "reports": [
+      "Syretest 6 · gruppe 5"
+    ]
+  },
+  {
+    "id": "induct-322911",
+    "name": "Astra – europeisk rakettproduksjon",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322911",
+    "problem": "Europeiske leverandører og oppskytingsaktører kan oppleve kapasitets- og forsyningsflaskehalser.",
+    "solution": "Rapporten gikk bort fra egen oppskytingsplattform og undersøkte en underleverandørrolle i den sivile romfartsverdikjeden.",
+    "assessment": "C · Rapporten fant ikke bevist betalingsvilje. Kapital, kvalifisering og kundetilgang gjør den opprinnelige retningen svak for rask førstebetaling. Ikke verifisert som ThrustIssues.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-322320",
+    "name": "Flokk Robotics",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322320",
+    "problem": "Offshore-inspeksjon og maritim fjernstyring opererer enheter fra flere leverandører med separate grensesnitt.",
+    "solution": "Felles flåteoversikt og koordinering på tvers av roboter og fartøy.",
+    "assessment": "B · Aker BP ønsket mindre leverandørlåsing (logg 19); Aker Solutions ville heller kjøpe enn bygge, men ville ikke finansiere utvikling. Interesse uten pris eller avtale. Bruk nyere HAFMATA som kontroll.",
+    "source": "Rapport/vedlegg",
+    "grade": "B",
+    "reports": [
+      "Syretest 3 · gruppe 2"
+    ]
+  },
+  {
+    "id": "induct-322099",
+    "name": "Sensorbasert tilstandsovervåkning av flyplassgjerder",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322099",
+    "problem": "Flyplasspersonell bruker tid på gjentatte manuelle gjerderunder og må håndtere gradvis slitasje.",
+    "solution": "Sensorbasert vedlikeholds- og avviksovervåking; analysesporet skulle gi tidligere varsler enn ordinær hendelsesdeteksjon.",
+    "assessment": "B · Flyplassintervjuene bekrefter arbeidet, men rapporten fant fungerende alternativer fra bl.a. Racom. Bare interessant med dokumentert vedlikeholdsgevinst utover eksisterende system.",
+    "source": "Rapport/vedlegg",
+    "grade": "B",
+    "reports": [
+      "Syretest 2 · gruppe 6"
+    ]
+  },
+  {
+    "id": "induct-315969",
+    "name": "Trackable – Space trash",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=315969",
+    "problem": "Usikre romsøppeldata kan gi unødvendige manøvrer for satellittoperatører.",
+    "solution": "Romplassert radar og analyse for mer presise varsler.",
+    "assessment": "C · Kontaktloggen peker på gratis basistjenester og varierende betalingsvilje. Deteksjonspåstandene er ikke dokumentert med systemtest. Svært kapitalkrevende første produkt.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-315822",
+    "name": "Tråd – Mobiltelefon i barneskolen",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=315822",
+    "problem": "Foreldre ønsker kontakt og trygghet uten full smarttelefon til barn.",
+    "solution": "Begrenset telefon med enkelt operativsystem og mulig abonnement.",
+    "assessment": "C · Rapporten har foreldreintervjuer og spørreundersøkelse, men pris og produksjonskostnad er uavklart. Distribusjon gir mer differensiering enn en ny telefon.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-307615",
+    "name": "Structured Laser Beam for halvlederfabrikkering CERN",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=307615",
+    "problem": "CERN ønsket å finne et marked for strukturert laserlys, blant annet innen presisjonsprosesser i halvlederindustrien.",
+    "solution": "Optikk for mer målrettet belysning eller måling; rapporten vurderte flere bruksområder.",
+    "assessment": "C · 2024-screeningen beskrev teknologien som for umoden for et bredt tech push. Det konkrete industrielle innrettingssporet i 2026-rapporten er mer testbart.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-307187",
+    "name": "Skyhyre",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=307187",
+    "problem": "Dronepiloter og oppdragsgivere finner primært hverandre via nettverk, selv der kravene er spesialiserte.",
+    "solution": "Tosidig markedsplass for droneoppdrag og operatører.",
+    "assessment": "C · Loggen viser også kjøpere som bruker interne piloter. Markedsplasslikviditet og kvalitetssikring er større barrierer enn teknologien; lite hardware.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-303897",
+    "name": "Arctic drones",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=303897",
+    "problem": "Arrangører og annonsører vil skille seg ut med et synlig arrangementselement.",
+    "solution": "Droneshow som bestillbar tjeneste.",
+    "assessment": "C · Rapporten sier eksplisitt at betalingsvilje ikke var undersøkt. Eventdrift og kapasitetsutnyttelse er mer sentralt enn produktutvikling.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-299918",
+    "name": "Silva",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=299918",
+    "problem": "Skogforvaltere bruker droner, men bildene gir ikke automatisk gode beslutninger om ungskogpleie.",
+    "solution": "Standardisert datainnsamling og bildeanalyse som prioriterer tiltak.",
+    "assessment": "A · Test med eksisterende drone og én skogeier. Bruk feltregistrering og faktisk spart befaring som mål; ikke anta at bedre bilder gir et budsjett.",
+    "source": "Rapport/vedlegg",
+    "grade": "A"
+  },
+  {
+    "id": "induct-299916",
+    "name": "microBook",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=299916",
+    "problem": "Arkiver må bevare lesbar informasjon over svært lang tid, med kostnader for formatmigrering og fysisk lagring.",
+    "solution": "Analog mikroinngravering på titan.",
+    "assessment": "B · IKA Kongsberg var positiv til pilot, og en avtale ble sendt. Det er ikke bevis for kjøp. Krever material-/arkivkompetanse, produksjonspris og aksept i arkivprosessen.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-299913",
+    "name": "Altilium Technologies",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=299913",
+    "problem": "Kjøper av brukte elbilbatterier mangler historikk og har usikkerhet om gjenværende kvalitet.",
+    "solution": "Batteripass og kombinasjon av historikk og tilstandsmåling for gjenbruk.",
+    "assessment": "B · Interessant hvis en kjøper vil betale for en bedre beslutning på ett konkret batteriparti. Få historikk og referansetest; ikke start med et universelt batteripass.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-299733",
+    "name": "RoboMesh",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=299733",
+    "problem": "Hull i oppdrettsnøter krever gjentakende inspeksjon og dykkere til reparasjon.",
+    "solution": "Undervannsrobot for inspeksjon og mekanisert bøting.",
+    "assessment": "A · Loggen beskriver rutinemessig inspeksjon og faktiske hull hos oppdrettere. Første test bør være én type reparasjon med eksisterende ROV, ikke full autonomi. Avklar om servicebedrift eller oppdretter betaler.",
+    "source": "Rapport/vedlegg",
+    "grade": "A"
+  },
+  {
+    "id": "induct-294200",
+    "name": "flyt",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=294200",
+    "problem": "Husholdninger mangler oversikt over strømforbruk og hva en elbil kan bidra med i energistyringen.",
+    "solution": "Innsiktsplattform for forbruk og mulig verdi av V2G, undersøkt med Volue som idéhaver.",
+    "assessment": "B · Forbrukerinnsikt alene gir svak moat. Knytt styring til én kompatibel installasjon med målt besparelse og en avklart kanal før dere bygger hardware.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-292127",
+    "name": "TechnoloSheep",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=292127",
+    "problem": "Sau på utmarksbeite kan forsvinne; tradisjonell oppfølging tar tid, og størrelse på sporingsmerket begrenser bruk.",
+    "solution": "Mindre sporingsenhet for sau, med posisjonsvisning.",
+    "assessment": "B · Syretesten fant eksisterende norske alternativer og støttefølsom betalingsvilje. En hel beitesesong og reell enhetsøkonomi gir bedre svar enn spørreundersøkelse.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-282241",
+    "name": "Homeboard",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=282241",
+    "problem": "Smarthusbrukere ønsker et mer diskret panel som slipper synlig strømledning og hyppig lading.",
+    "solution": "Veggmontert e-papirpanel for varsler, kalender og smarthusstyring.",
+    "assessment": "C · Rapportens pris/produksjonsgap er ca. 150 %. Noen entusiaster vil betale mer, men det validerer ikke bred distribusjon.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-282844",
+    "name": "Automatisering av flyplasser med drone",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=282844",
+    "problem": "Flyplasser bruker personell på gjentatte banekontroller, inspeksjoner og fuglehåndtering.",
+    "solution": "Dronestøttet inspeksjon og klassifisering av avvik.",
+    "assessment": "B · Interessant historisk kjøperproblem, men caset pakker flere oppgaver og avhengigheter sammen. Test én godkjent inspeksjonsoppgave isolert, og få driftsleder til å regne på faktisk sparte runder.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-282484",
+    "name": "Lydløs tale",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=282484",
+    "problem": "Tale kan være vanskelig ved funksjonstap eller i miljøer der vanlig tale ikke fungerer.",
+    "solution": "Bærbare sensorer som omsetter muskelaktivitet til tale eller tekst.",
+    "assessment": "C · Teamet avkreftet bl.a. taleprogrammering og fant gode støy-/dikteringssubstitutter. Medisinsk spor har et tydeligere behov, men vesentlig høyere krav og validering.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-276993",
+    "name": "Autoprep",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=276993",
+    "problem": "Ishaller bruker manuell og ofte tung ispreparering som tar arbeidstid og istid.",
+    "solution": "Mindre autonome maskiner eller ettermontert automasjon, vurdert for utleie.",
+    "assessment": "B · Syretesten fant eksisterende autopilot, IP-risiko og sprikende prisanslag. Mål ett anleggs faktiske tidsbesparelse og avklar IP før eventuell bygging.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-276985",
+    "name": "FlowKeyboard",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=276985",
+    "problem": "Vanlige keyboard er lite fleksible for musikk utenfor tolvtoneskalaen.",
+    "solution": "Dynamisk tangentoppsett med visuell tilbakemelding og bytte av tonesystem.",
+    "assessment": "C · Rapporten vurderte lavt til middels potensial og en nisjekjøper. Lisensiering eller modul er mer realistisk enn ny serieprodusert hardware.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-275860",
+    "name": "Smart sykkelås",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=275860",
+    "problem": "Sykkeltyveri etterlater eier uten god varsling eller gjenfinningsmulighet.",
+    "solution": "Integrert sporings- og varslingsenhet med elektronisk låskomponent.",
+    "assessment": "C · Rapporten viser at nytten må ses mot pris. Uten en klar kanal til flåteeier eller forsikring blir dette forbrukerhardware med liten teknisk fordel.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-276322",
+    "name": "Fugleskremming på flyplass med drone",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=276322",
+    "problem": "Fugl kan medføre avbrudd og risiko på flyplasser; eksisterende tiltak må ofte gjentas.",
+    "solution": "Dronebasert støtte til fuglehåndtering ved sivile flyplasser.",
+    "assessment": "B · Excel-loggen bekrefter at behovet varierer mye. En stor flyplass beskrev samtidig dronebruk som dårlig egnet ved tett flytrafikk; andre viste interesse. Forskjellen mellom behov og operativ tillatelse avgjør.",
+    "source": "Rapport + separat kontaktlogg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-275861",
+    "name": "Varmealarm",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=275861",
+    "problem": "Overoppheting i en komponent kan starte før en røykvarsler reagerer.",
+    "solution": "Lokal temperaturvarsler som tillegg til ordinær alarm.",
+    "assessment": "C · Teamet fant nesten samme produkt og vurderte betalingsviljen og forsvarbarheten som for svak. Ikke kopier forbrukerproduktet.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-264860",
+    "name": "Cardea Smart Dust Sensors",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=264860",
+    "problem": "Arbeidsplasser og lokalsamfunn kan mangle innsikt i lokal støveksponering.",
+    "solution": "Distribuerte støvsensorer.",
+    "assessment": "B · Kun Induct-oversikten. Vurder entusiasme separat fra betalingsvilje; krev en avgrenset HMS-beslutning og sammenligning mot referanseinstrument.",
+    "source": "Induct-oversikt",
+    "grade": "B"
+  },
+  {
+    "id": "induct-263121",
+    "name": "Position sonification in 3D space",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=263121",
+    "problem": "Trenere og utøvere får ofte bevegelsestilbakemelding først i etterkant.",
+    "solution": "Bærbar 3D-bevegelsesmåling med lyd som sanntidsfeedback.",
+    "assessment": "B · Roing ga mest interesse; andre kontakter mente løpende lyd kunne distrahere. En pilot bør måle faktisk teknikkgevinst mot video.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-217359",
+    "name": "DroneMask",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=217359",
+    "problem": "Hobbydronepiloter som vil ha en oppslukende visning møter utstyrs- og bruksterskler.",
+    "solution": "Tilpasset MovieMask for FPV med tilgjengelig brukerutstyr.",
+    "assessment": "C · Det fantes en konkret produktpartner, men bruken ligger tett på etablerte løsninger. Liten ny teknisk moat.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-220621",
+    "name": "Apolonia Agrotech",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=220621",
+    "problem": "Kommersielle drivhus bruker mye manuelt arbeid på gjentakende oppgaver.",
+    "solution": "Robotisert grønnsaksproduksjon, med hydroponikk og vertikal dyrking i konseptet.",
+    "assessment": "A · Gartnerier viste mest interesse for å automatisere manuelle steg. Excel-vedlegget er konkurrent-/partnerkart, ikke inngåtte avtaler. Velg én oppgave; hele fabrikken er et dyrt FoU-løp.",
+    "source": "Rapport + Excel-konkurrentkart",
+    "grade": "A"
+  },
+  {
+    "id": "induct-217227",
+    "name": "CosTail",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=217227",
+    "problem": "I cosplay og scenekunst kan bevegelige kroppseffekter kreve spesialløsninger.",
+    "solution": "Elektrisk hale som reagerer på brukerens bevegelse.",
+    "assessment": "C · Kontakter i cosplay og scenekunst viste interesse, men smalt og prosjektpreget marked. Lite teamfit som skalerbar satsing.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-182478",
+    "name": "3D Audio",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=182478",
+    "problem": "Uklart for 3D Audio: vedlegget handler i stedet om lokalisering og identifikasjon av fiskeredskap under vann.",
+    "solution": "For 3D Audio ukjent. Vedlagte PingMe beskriver en akustisk identitetsbrikke og sonarprogramvare.",
+    "assessment": "? · Vedlegg og oppføring matcher ikke. Ikke bruk PingMe-funn som dokumentasjon for 3D Audio.",
+    "source": "Vedlegg om annet case",
+    "grade": "?"
+  },
+  {
+    "id": "induct-182473",
+    "name": "Aurora Mornings",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=182473",
+    "problem": "Vanlig klokkevekking kan oppleves brå eller lite tilpasset døgnrytme og kalender.",
+    "solution": "Sengesensor og smart vekking som samordner lys, lyd og smarthus.",
+    "assessment": "C · Vedlegget beskriver prototypestart og planlagt fokusgruppe, ikke dokumenterte kjøpssignaler. Mange komponenter for en svak betalingshypotese.",
+    "source": "Presentasjon / one-pager",
+    "grade": "C"
+  },
+  {
+    "id": "induct-182465",
+    "name": "IRV Smart Glove",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=182465",
+    "problem": "Vanlige håndkontrollere krever øvelse for nye dronepiloter.",
+    "solution": "Bevegelsesstyrt hanske som alternativt grensesnitt for sivile droner.",
+    "assessment": "C · Idéskisse, ikke dokumentert reduksjon i opplæringstid eller feil. Nye grensesnitt må gi klar nytte mot eksisterende kontroller.",
+    "source": "Idédokument",
+    "grade": "C"
+  },
+  {
+    "id": "induct-175601",
+    "name": "DAAL Noise Control Systems",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=175601",
+    "problem": "Vindstøy i motorsykkelhjelm gir støybelastning; ørepropper kan også dempe viktige lyder.",
+    "solution": "Aktiv støydemping tilpasset hjelm.",
+    "assessment": "B · One-pager oppgir forsknings-/innovasjonsstøtte, ikke kjøpsforpliktelser. Krever målt sikker ytelse og en hjelmprodusent. Tematisk samme spor som eldre ANC-hjelmoppføring.",
+    "source": "Idénotat / one-pager",
+    "grade": "B"
+  },
+  {
+    "id": "induct-172948",
+    "name": "Autonom snøfreser",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=172948",
+    "problem": "Innkjørsler må ryddes når snøen kommer; manuell rydding og innleid hjelp er lite fleksibelt.",
+    "solution": "Autonom snøfreser for innkjørsler.",
+    "assessment": "C · Fagintervjuene pekte på sensor-, vinter- og produktsikkerhetsrisiko; sesong og pris forverrer økonomien. Mål heller én lukket, repetitiv B2B-vinteroppgave.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-172539",
+    "name": "Scan and Go",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=172539",
+    "problem": "Kassekø og manuell skanning koster tid og personell.",
+    "solution": "RFID-merking som lar en skanner lese hele handlekurven.",
+    "assessment": "C · Dagligvarekontaktene vurderte varemerking som for dyr; selvskanning er enklere. Kan passe bedre på høyverdige, gjenbrukbare enheter enn på hver dagligvare.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-172535",
+    "name": "Smarte vannmålere",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=172535",
+    "problem": "Kommuner bruker ressurser på manglende avlesning og stipulering fra analoge vannmålere.",
+    "solution": "Fjernavlest vannmåler med rapportering og forbruksinnsikt.",
+    "assessment": "B · Kontaktlogg med kommune, salgsingeniør og bruker. Rapporten identifiserte allerede smarte målere; mer interessant å løse en konkret integrasjons-/lekkasjearbeidsflyt enn å bygge måleren selv.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-163609",
+    "name": "AquaDrone PCR",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=163609",
+    "problem": "Vannkvalitet kan variere mellom steder, og prøvetaking er ressurskrevende.",
+    "solution": "Mobil prøvetaking og rapportering av vannkvalitet fra vassdrag.",
+    "assessment": "B · Én idéside, ingen dokumentert pilot. Mest testbart som prøvelogistikk med en vannaktør og ekstern laboratorieanalyse.",
+    "source": "Idénotat / one-pager",
+    "grade": "B"
+  },
+  {
+    "id": "induct-149601",
+    "name": "MPCVD Diamantreaktor",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=149601",
+    "problem": "Industribrukere trenger egenskaper og renhet som naturlige diamanter ikke alltid gir.",
+    "solution": "Reaktor for produksjon av syntetisk diamant.",
+    "assessment": "C · Kun oversikten. Krever materialkompetanse, investering og kvalifiseringsløp; svak match for rask pilot.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-149568",
+    "name": "React",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=149568",
+    "problem": "Offshore vindinspeksjon krever fysisk tilgang til maskinhus og kan koste tid.",
+    "solution": "Inspeksjonsrobot med flere sensorer til fjernobservasjon i turbinens maskinhus.",
+    "assessment": "B · Kun oversikten. God kyb-match, men verifiser OEM-tilgang og om det er den fysiske inspeksjonen eller databehandlingen kunden vil betale for.",
+    "source": "Induct-oversikt",
+    "grade": "B"
+  },
+  {
+    "id": "induct-156725",
+    "name": "Orbit.ai",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=156725",
+    "problem": "Nyhetsredaksjoner bruker tid på standardiserte artikler og presses på hastighet og volum.",
+    "solution": "Generere tekst fra sports-, vær- eller økonomidata.",
+    "assessment": "C · Rapporten viser at Induct-kategorien er misvisende: dette var primært software, ikke fysisk robotikk. Passer dårlig med deres hardwarekriterium.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-156723",
+    "name": "Elleven",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=156723",
+    "problem": "Ikke lesbart dokumentert i oppføringens offentlige sammendrag innen Induct.",
+    "solution": "Ikke fastslått; oppføringen henviste til et tidlig IP-/presentasjonsspor.",
+    "assessment": "? · Ikke nok underlag for å rangere. Ikke gjenbruk upubliserte IP-detaljer.",
+    "source": "Induct-oversikt",
+    "grade": "?"
+  },
+  {
+    "id": "induct-154809",
+    "name": "Snø og is-smeltende robot",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=154809",
+    "problem": "Is og snø på korte gangstrekninger gir fallrisiko og gjør hverdagen vanskeligere.",
+    "solution": "Robot for rydding og håndtering av is på korte strekninger.",
+    "assessment": "C · OCR-lest one-pager på konseptstadiet; ingen pilot. Ansvar og vinterrobusthet er en dårlig kombinasjon med begrenset lavprisbudsjett.",
+    "source": "Idénotat / one-pager",
+    "grade": "C"
+  },
+  {
+    "id": "induct-154806",
+    "name": "Breeze",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=154806",
+    "problem": "Passasjerer med nedsatt mobilitet eller allergi kan oppleve dagens flykabiner som lite tilgjengelige.",
+    "solution": "Ny fly-/kabinutforming med bedre plass og lufttilrettelegging.",
+    "assessment": "C · OCR-lest one-pager, konseptstadium. Et mindre retrofit som testes med et flyselskap er mer realistisk enn et nytt fly.",
+    "source": "Idénotat / one-pager",
+    "grade": "C"
+  },
+  {
+    "id": "induct-154170",
+    "name": "Ny finansieringsmodell med AMS",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=154170",
+    "problem": "Husholdningene får ikke nødvendigvis verdi av høyoppløselige strømmålerdata.",
+    "solution": "Ny leverandør-/finansieringsmodell basert på AMS-data.",
+    "assessment": "C · Kun oversikten. Teknologien er tilgjengelig; den gamle modellen må vurderes på nytt mot dagens tariffer, kanaler og kundesignal.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-144749",
+    "name": "ShapeCrafter 3D",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=144749",
+    "problem": "Industrirobotikk og kvalitetskontroll trenger mer nøyaktig 3D-data i sanntid.",
+    "solution": "Høyoppløselig 3D-kamera for plukk, måling og inspeksjon.",
+    "assessment": "B · Vedlegget oppgir fungerende prototype og markedsvalideringsprosjekt, ikke kundesalg. Velg lønnsom målejobb fremfor egen generisk skanner.",
+    "source": "Presentasjon / one-pager",
+    "grade": "B"
+  },
+  {
+    "id": "induct-144967",
+    "name": "Active Noise Control for motorcycle helmets",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=144967",
+    "problem": "Vindstøy gjør kjøring belastende, men ordinær demping kan også svekke hørbarhet av viktige signaler.",
+    "solution": "Aktiv støydemping integrert i motorsykkelhjelm.",
+    "assessment": "B · One-pager oppgir mulighetsstudie og tidlig støtte; full systemytelse var uavklart. Ikke tell som uavhengig støtte i tillegg til DAAL.",
+    "source": "Presentasjon / one-pager",
+    "grade": "B"
+  },
+  {
+    "id": "induct-148165",
+    "name": "Rex Eye",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=148165",
+    "problem": "Gruppebilder blir upraktiske når en person må stå utenfor bildet.",
+    "solution": "Kameraidé for gruppesituasjoner; detaljene i gammel .ppt ble ikke verifisert.",
+    "assessment": "? · Kun oversiktsteksten er brukbar. Lite å bygge et nytt B2B-spor på.",
+    "source": "Oversikt; eldre PPT ikke lesbar",
+    "grade": "?"
+  },
+  {
+    "id": "induct-144734",
+    "name": "Overflatebehandling og inspeksjon av ringformede installasjoner",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=144734",
+    "problem": "Inspeksjon og overflatebehandling av store runde installasjoner er krevende manuelt.",
+    "solution": "Verktøybærende robotplattform for overflater på sirkulære strukturer.",
+    "assessment": "B · Kun oversikten. Test én sivil overflateoppgave med reell tilgang; generell vindmøllerobot er for bred.",
+    "source": "Induct-oversikt",
+    "grade": "B"
+  },
+  {
+    "id": "induct-145759",
+    "name": "Brizo",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=145759",
+    "problem": "Båteiere oppdager ikke alltid vanninntrenging når båten ligger uten tilsyn.",
+    "solution": "Vannsensor med fjernvarsling.",
+    "assessment": "C · Rapporten fant interesse i undersøkelsen, men spurte ikke hva kundene ville betale. Test salgskanal før ny hardware; enkel nytte, svak moat.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-147204",
+    "name": "X-Drone",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=147204",
+    "problem": "Multirotor og fastvinge løser ulike transport-/flybehov, men oppføringen spisser ikke hvilken kundejobb som er viktigst.",
+    "solution": "Hybrid droneplattform.",
+    "assessment": "C · Kun oversikten; prototypefinansiering var ikke på plass i oppføringen. Ingen identifisert første betalende jobb.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-146141",
+    "name": "Smart-pictureframe",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=146141",
+    "problem": "Vanlige digitale bilderammer ble oppfattet som små eller begrenset til én funksjon.",
+    "solution": "Stor skjerm med bilder og enkel smarthusstyring.",
+    "assessment": "C · Kun oversikten. Små funksjonsfordeler mot vanlig nettbrett/skjerm begrunner ikke ny hardware.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-145763",
+    "name": "AviDrone",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=145763",
+    "problem": "Søk etter skredtatte tar kritisk tid.",
+    "solution": "Sivil søkeredningsdrone som tillegg til eksisterende utstyr.",
+    "assessment": "C · Rapporten avslo lønnsomhet i forbrukernisjen og pekte på organisert redning. Bare relevant med operativ partner, krav og dokumentert gevinst.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-145744",
+    "name": "SeaSafe",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=145744",
+    "problem": "Det kan være vanskelig å lokalisere en person i vannet raskt.",
+    "solution": "Nødbrikke i vest og separat retningssøker.",
+    "assessment": "C · Rapporten anbefalte å stoppe i daværende form; flere profesjonelle segmenter viste ikke interesse, og eksisterende substitutter var gode.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-145726",
+    "name": "Én kontroll for alle smartenheter",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=145726",
+    "problem": "Smarthus krever mange apper og leverandørgrensesnitt.",
+    "solution": "Felles styringsflate for smartenheter.",
+    "assessment": "C · Kun oversikten. Interoperabilitet er reelt, men caset har ingen avgrenset kjøper eller spisset fysisk problem.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-144812",
+    "name": "Wattsensor til langrennstaver",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=144812",
+    "problem": "Puls og følelse gir begrenset informasjon om kraft og fremdrift i langrennstak.",
+    "solution": "Stavsensorer som måler kraft og bevegelse og gir teknikkfeedback.",
+    "assessment": "B · Excel-loggen viser både tydelig entusiasme og direkte «ville ikke kjøpt». Test nytte og betalingsvilje hos ett lag eller en produsent, og pass på at sensoren ikke svekker staven.",
+    "source": "Rapport + separat kontaktlogg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-144855",
+    "name": "Talk calc",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=144855",
+    "problem": "Man må bruke hendene for enkel regning.",
+    "solution": "Stemmestyrt kalkulator.",
+    "assessment": "C · Kun oversikten. Kan demonstreres raskt, men har trivielle substitutter og mangler troverdig moat.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-144865",
+    "name": "Lifelight",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=144865",
+    "problem": "Planter visner i mørke hjem; mange vekstlys oppleves lite egnet i bolig.",
+    "solution": "Estetisk vekstlyslist til innendørs planter.",
+    "assessment": "C · Gruppen anbefalte å ikke gå videre på grunn av lav innovasjon og konkurranse. Det er en forbrukergadget, ikke deres deeptech-match.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-144737",
+    "name": "Smartere røykvarsler og gassalarm",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=144737",
+    "problem": "Røyk-/gassvarsling og inneklimadata håndteres av ulike enheter; brukere kan overse vedlikehold.",
+    "solution": "En mer flyttbar kombinert sikkerhets- og inneklimasensor.",
+    "assessment": "C · Kun oversikten. Sertifiseringsrisiko og etablerte kategorier; for bredt og lite differensiert.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-70715",
+    "name": "Puck",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=70715",
+    "problem": "Foreldre ønsker å vite om et spedbarn snur seg i sengen.",
+    "solution": "Bærbar bevegelsessensor med varsling.",
+    "assessment": "C · Kun oversikten. Krever streng dokumentasjon av feilvarsler og sikkerhet; ingen dokumentert kunde- eller kanalfordel.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-109268",
+    "name": "FlashCall",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=109268",
+    "problem": "Nettselskap kan ha vanskelig for å identifisere slitte overspenningsavledere før feil.",
+    "solution": "Sammenlignende tilstandsovervåking med målinger og varsler til drift.",
+    "assessment": "B · Vedlegget oppgir at temperatur alene var en usikker feilindikator på grunn av miljøet. Kjøperproblem interessant, men bruk verifisert feilfasit før beslutningsstøtte.",
+    "source": "Presentasjon / one-pager",
+    "grade": "B"
+  },
+  {
+    "id": "induct-108938",
+    "name": "Bærbar elektrisk grill",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=108938",
+    "problem": "Bærbar grilling er upraktisk der kull og gass er uønsket eller ikke kan brukes.",
+    "solution": "Liten batteridrevet elektrisk grill.",
+    "assessment": "C · Excel-loggen viste prispress og butikkinteresse bare ved langt lavere pris; batterikostnaden var en motindikasjon. Ikke et sterkt hardware/software-case.",
+    "source": "Rapport + separat kontaktlogg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-108791",
+    "name": "Car Safe",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=108791",
+    "problem": "Barn kan bli sittende alene i bilen uten at omsorgspersonen merker det.",
+    "solution": "Sete-/tilstedeværelsessensor med automatisk varsling.",
+    "assessment": "C · Idédokument uten kundetest. Sterkt sikkerhetsbehov, men sterkere grunn til samarbeid med bil-/seteprodusenter enn til rask ettermontert oppstart.",
+    "source": "Idédokument",
+    "grade": "C"
+  },
+  {
+    "id": "induct-88310",
+    "name": "Oberon",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=88310",
+    "problem": "Å digitalisere fysiske objekter i 3D kan være dyrt eller tungvint.",
+    "solution": "En rimelig håndholdt 3D-skanner.",
+    "assessment": "B · Kun oversikten. Bruk dette som domenepeker: en målbar inspeksjonsjobb er mer differensierbar enn enda en allmenn skanner.",
+    "source": "Induct-oversikt",
+    "grade": "B"
+  },
+  {
+    "id": "induct-85175",
+    "name": "Digital smartpenn",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=85175",
+    "problem": "Håndskrevne notater må fotograferes eller skannes for å bli digitale.",
+    "solution": "Penn med bevegelsessensorer og direkte overføring til mobil.",
+    "assessment": "C · Rapporten identifiserte flere konkurrenter og ikke-kritisk behov. Bedre med én profesjonell dokumentasjonsflyt enn generell penn.",
+    "source": "Rapport/vedlegg",
+    "grade": "C"
+  },
+  {
+    "id": "induct-84784",
+    "name": "Pan",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=84784",
+    "problem": "Håndskrift finnes på papir, men har ikke automatisk en digital kopi.",
+    "solution": "Analog penn med digitalt minne.",
+    "assessment": "C · Kun oversikten. Overlapper smartpenncaset; ikke tell som selvstendig kundebevis.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-65680",
+    "name": "Io",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=65680",
+    "problem": "Telefoninteraksjon krever hender og oppmerksomhet.",
+    "solution": "Kroppsbåret grensesnitt for håndfri kommunikasjon.",
+    "assessment": "C · Kun oversikten. Et bredt forbrukerproblem uten dokumentert differensiering mot eksisterende håndfrie løsninger.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-70536",
+    "name": "Kitchen Connect",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=70536",
+    "problem": "Kjøkkenbenker har begrenset plass og tilkobling for elektrisk utstyr.",
+    "solution": "Alternativt tilkoblingskonsept for kjøkkenapparater.",
+    "assessment": "C · Kun oversikten. Krever produkt-/installasjonskanal; ingen overbevisende softwarefordel.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-70542",
+    "name": "FlightPro",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=70542",
+    "problem": "Flydrift ønsker lavere drivstoffkostnader og bedre beslutningsdata.",
+    "solution": "Datastøtte og driftsanalyse for drivstoffbruk.",
+    "assessment": "B · Kun oversikten. Ikke nok til å vite hvilken beslutning og kjøper. Relevant hvis én operatør vil gi data og en målbar beslutning kan forbedres.",
+    "source": "Induct-oversikt",
+    "grade": "B"
+  },
+  {
+    "id": "induct-66028",
+    "name": "Finn eller forsvinn",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=66028",
+    "problem": "Søkemannskap må dekke store områder raskt når personer er savnet.",
+    "solution": "Sivil drone for ekstra observasjon og oversikt.",
+    "assessment": "C · Kun oversikten. Sterkt samfunnsbehov, men ikke en definert salgbar oppgave; unngå å bygge egen droneplattform først.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-66566",
+    "name": "Culinair",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=66566",
+    "problem": "Mat kan oppleves smakssvak i flykabin.",
+    "solution": "Smakstilpasning for kabinforhold.",
+    "assessment": "C · Kun oversikten. Mulig leverandørprodukt, men ingen substansiell hardware/software-kobling.",
+    "source": "Induct-oversikt",
+    "grade": "C"
+  },
+  {
+    "id": "induct-322107",
+    "name": "WetWorks",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322107",
+    "problem": "Brudd i undersjøisk kraftkabel kan bli dyrt når det er vanskelig å bekrefte skaden og etablere riktig respons tidlig.",
+    "solution": "Integrere eksisterende fiberbasert måling og eksterne data for hendelsesbekreftelse og situasjonsforståelse.",
+    "assessment": "A · Vår Energi uttrykte betinget interesse for finansiering og testing (logg 161); Equinor la vekt på deteksjon og tidlig informasjon. Ingen signert pilot. Test en løpende integrasjons-/beredskapsjobb som har verdi også når brudd er sjeldne.",
+    "source": "Rapport/vedlegg",
+    "grade": "A",
+    "reports": [
+      "Syretest 2 · gruppe 3 · første versjon",
+      "Syretest 2 · gruppe 3 · oppdatert versjon"
+    ]
+  },
+  {
+    "id": "induct-322304",
+    "name": "AMbridge",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322304",
+    "problem": "Lange ledetider og kapital i reservedelslager; kunden vet ikke hvilke deler som egner seg for additiv produksjon.",
+    "solution": "Kartlegging, lønnsomhetsvalg og oppfølging av print via partner.",
+    "assessment": "A · Rapporten oppgir uforpliktende avtaler med Mowi Haukå, Fjellstrand og Fieldmade (logg 61, 62, 78, 83). Referansepris fra en annen aktør er ikke deres betalingsvilje. For deres team: eie et konkret fysisk kvalitetssteg, ikke bare rådgivning.",
+    "source": "Rapport/vedlegg",
+    "grade": "A",
+    "reports": [
+      "Syretest 3 · gruppe 1"
+    ]
+  },
+  {
+    "id": "induct-307641",
+    "name": "AstroMesh",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=307641",
+    "problem": "Manuell innhenting av strålingsdata eller dårlig dekning gir lite løpende innsikt i vanskelig tilgjengelige miljøer.",
+    "solution": "CERN-basert trådløs sensor-/meshplattform, opprinnelig for rommiljøer; rapporten vurderte gruvedrift som første bruk.",
+    "assessment": "B · Rapporten fant interesse hos Rare Earth Norway og behovssignal hos Nordic Mining, ikke pilot eller kjøp. Start med datainnhenting for én arbeidsflyt; krev dokumentert gap mot eksisterende utstyr og sertifisering.",
+    "source": "Rapport/vedlegg",
+    "grade": "B",
+    "reports": [
+      "Syretest 4 (CERN) · gruppe 8"
+    ],
+    "sourceNote": "Vurderingen gjelder eldre Induct-underlag. ZIP inneholder også AstroMesh-studien fra 2026; samme teknologiretning er samlet på ett kort."
+  },
+  {
+    "id": "induct-322869",
+    "name": "Salar Robotics",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322869",
+    "problem": "Bløt laks blir oppdaget sent eller subjektivt. Det kan gi nedklassifisering, reklamasjoner og prisavslag.",
+    "solution": "Ikke-destruktiv fasthetsmåling før filetering; rapporten diskuterer ultralyd, men anbefaler en enkel taktil førstetest mot referanse.",
+    "assessment": "A · Flere kunder ville vurdere pilot hvis prototypen virker; rapporten oppgir én signert, ikke-bindende intensjon fra Hardanger Seafood. Sterk problemvalidering; ingen bevist målepresisjon på hel fisk eller betalt pilot.",
+    "source": "Rapport/vedlegg",
+    "grade": "A",
+    "reports": [
+      "Syretest 5 · gruppe 8"
+    ]
+  },
+  {
+    "id": "induct-322129",
+    "name": "Morfish",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322129",
+    "problem": "Under trenging vurderes laksestress manuelt, og observatører kan vurdere samme situasjon ulikt.",
+    "solution": "Eventkamera og atferdsanalyse under operasjonen.",
+    "assessment": "B · Ingen pilot eller validert sensor. Logg 84 gir én betinget indikasjon fra et brønnbåtrederi på 15–20 000 kr/år per båt, ikke tilbud eller pris bekreftet av oppdretter. Benchmarkt mot vanlig kamera og avklar faktisk budsjetteier.",
+    "source": "Rapport/vedlegg",
+    "grade": "B",
+    "reports": [
+      "Syretest 2 · gruppe 2"
+    ]
+  },
+  {
+    "id": "induct-322541",
+    "name": "Structured Laser Beam 2026",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322541",
+    "problem": "Industrielle innrettingsmålinger kan bli upålitelige eller tunge når lyspunktet blir for stort på lang avstand.",
+    "solution": "Gjøre CERNs stråleforming til en målemodul for industrien; rapporten skilte dette fra satellittsporet.",
+    "assessment": "A · Easy-Laser, Leica og Precinor ga konkrete målebehov; Precinor tilbød tilgang til testoppgaver og viste interesse for å dekke testkostnad. Ikke det samme som en avtalt utviklingspilot. Hold det til ett optisk sammenligningsforsøk med industrikunde.",
+    "source": "Rapport/vedlegg",
+    "grade": "A",
+    "reports": [
+      "Syretest 4 (CERN) · gruppe 1"
+    ]
+  },
+  {
+    "id": "induct-322867",
+    "name": "Multi-Target FSI",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322867",
+    "problem": "Dyre posisjonssensorer begrenser hvor mange punkter en industrikunde kan måle i testutstyr.",
+    "solution": "Flerpunkts laserbasert måleinstrument fra CERN, pakket for industri.",
+    "assessment": "A · Kongsberg Automotive oppga konkrete eksisterende sensorkostnader og avviste høy engangsinvestering. Problem sterkere enn foreslått hardware. Test to–tre punkter med kundens miljøkrav før produkt eller lisensbinding.",
+    "source": "Rapport/vedlegg",
+    "grade": "A",
+    "reports": [
+      "Syretest 4 (CERN) · gruppe 3"
+    ]
+  },
+  {
+    "id": "induct-322546",
+    "name": "Ultralight Carbon Coldplate",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322546",
+    "problem": "Temperaturstabilitet, strølys og vekt kan begrense målekvalitet for hyperspektrale kameraer.",
+    "solution": "Skreddersydd lett karbonstruktur som fordeler varme fra eksisterende kjøling.",
+    "assessment": "B · HySpex signerte en intensjon, men ytelseskrav og volum gjenstod. Kort vei til målbart forsøk, men nisjevolum og lite naturlig softwareinnhold uten en bredere instrumentplattform.",
+    "source": "Rapport/vedlegg",
+    "grade": "B",
+    "reports": [
+      "Syretest 4 (CERN) · gruppe 2"
+    ]
+  },
+  {
+    "id": "induct-322197",
+    "name": "Punktreparasjon av vannledninger",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322197",
+    "problem": "Innvendig lekkasje i vannrør krever ofte dyr graving og tilbakeføring.",
+    "solution": "Punktreparasjon innenfra med tetningshylse; mulig leie av innføringsverktøy og stykkpris per hylse.",
+    "assessment": "A · Trondheim Bydrift viste pilotinteresse, men ingen avtale. Avklar installasjonsvindu, rørdimensjon, kvalitet og garanti mot dagens reparasjonsmåte. Interessant hardware; software må begrunnes med presis lokalisering eller sporbarhet.",
+    "source": "Rapport/vedlegg",
+    "grade": "A",
+    "reports": [
+      "Syretest 2 · gruppe 5"
+    ]
+  },
+  {
+    "id": "induct-322888",
+    "name": "Tension Safe",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=322888",
+    "problem": "Spennkabel kan slå ut ved åpning og utgjør en HMS-risiko.",
+    "solution": "Trommel for trygg utrulling; rapporten anbefalte utleie fremfor direktesalg.",
+    "assessment": "C · HENT og Skanska hadde brukt den, og enkeltkjøp er omtalt. Likevel mener de fleste at medfølgende løsninger duger. Rapportens no-go skyldes lite totalt marked og uavklart tidsgevinst, ikke at risikoen er oppdiktet.",
+    "source": "Rapport/vedlegg",
+    "grade": "C",
+    "reports": [
+      "Syretest 5 · gruppe 7"
+    ]
+  },
+  {
+    "id": "induct-316105",
+    "name": "Pitfall",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=316105",
+    "problem": "Manuell håndtering og gjentatt prøvetaking stjeler tid ved diamant-/kjerneboring.",
+    "solution": "Nedsenkbar instrumentert boremodul; idé om å supplere fysisk prøve med digitale målinger.",
+    "assessment": "B · Egen PDF-logg beskriver reell tidsbruk, men også at flere trenger fysisk prøve og ikke bytter uten feltbevis. Avgrens til én måling som kompletterer boring, ikke erstatning av hele riggen.",
+    "source": "Rapport + separat kontaktlogg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-316114",
+    "name": "Aqualert",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=316114",
+    "problem": "Skade i oppdrettsnot kan oppstå mellom manuelle/ROV-baserte inspeksjoner.",
+    "solution": "Sensorer på nota som varsler om avvik i mekaniske mønstre.",
+    "assessment": "B · Tidlig rapport bygger på en ekstern, patentert idé. Mål deteksjon og feilalarmer på én merd før dere antar spart inspeksjon eller investerer i IP.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "induct-315961",
+    "name": "M-HUD",
+    "url": "https://ntnu-es.induct.no/pages/ideapage.aspx?initiative_id=315961",
+    "problem": "Navigatører må veksle mellom utsyn og mange instrumenter, med risiko for kognitiv belastning.",
+    "solution": "Lysindikatorer ved vindu, synkronisert med relevante navigasjonsdata.",
+    "assessment": "B · Rapporten beskriver tidlig prototypetest, ikke dokumentert reduksjon i hendelser eller kjøp. Relevant HMI-arbeid; test mot moderne brogrensesnitt med en integrator.",
+    "source": "Rapport/vedlegg",
+    "grade": "B"
+  },
+  {
+    "id": "year2026-kivo",
+    "name": "Kivo",
+    "url": null,
+    "problem": "Barn med cerebral parese trenger gangtrening og hvile i hverdagen.",
+    "solution": "Hjelpemiddel som kombinerer gangtrening, fremkomst og hvile.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 1"
+    ]
+  },
+  {
+    "id": "year2026-byggdokumentasjon",
+    "name": "Dokumentasjon av eksisterende bygg",
+    "url": null,
+    "problem": "Mangelfull bygningshistorikk gir usikkerhet ved rehabilitering.",
+    "solution": "Digital plattform for dokumentasjon gjennom byggets levetid.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 3"
+    ]
+  },
+  {
+    "id": "year2026-logicar-latsabben",
+    "name": "Logicar / Latsabben",
+    "url": null,
+    "problem": "Bruktbilforhandlere og verksteder har fragmentert informasjon gjennom takst, reparasjon og salg.",
+    "solution": "Digital arbeidsflyt for bruktbiltaksering, senere undersøkt som plattform for forhandlere og verksteder.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 4",
+      "Syretest 5 · gruppe 5"
+    ],
+    "sourceNote": "Logicar fra minisyretesten og Latsabben fra syretest 5 er samlet: Latsabben-rapporten beskriver eksplisitt videreføring av Rebus/takstløsningen."
+  },
+  {
+    "id": "year2026-motstrom",
+    "name": "Motstrøm",
+    "url": null,
+    "problem": "Det er kostbart å hente frisk fisk til helsekontroll fra nedsenkbare merder.",
+    "solution": "Rørsystem som frakter fisk til prøvetaking uten å heve hele merden.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 5"
+    ]
+  },
+  {
+    "id": "year2026-forskningsrekruttering",
+    "name": "Rekruttering til forskningsstudier",
+    "url": null,
+    "problem": "Enkelte forskningsmiljøer har problemer med å rekruttere deltakere; andre har fungerende kanaler.",
+    "solution": "Koblingsplattform mellom forskningsstudier og aktuelle deltakere.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 6"
+    ]
+  },
+  {
+    "id": "year2026-studentintegrasjon",
+    "name": "Integrasjon av internasjonale studenter",
+    "url": null,
+    "problem": "Internasjonale studenter kan ha vanskelig for å få kontakt med lokale studenter.",
+    "solution": "Universitetsrettet tjeneste for sosialisering og integrasjon.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 7"
+    ]
+  },
+  {
+    "id": "year2026-beskyttelsespose",
+    "name": "Gjenbrukbar beskyttelsespose ved flytting",
+    "url": null,
+    "problem": "Manuell innpakking tar tid og krever ekstra logistikk.",
+    "solution": "Individuell beskyttelsespose som tres over sårbare gjenstander.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 8"
+    ]
+  },
+  {
+    "id": "year2026-lokal-kommunikasjon",
+    "name": "Lokal kommunikasjon ved fiberbrudd",
+    "url": null,
+    "problem": "Bortfall av vanlig kommunikasjonsinfrastruktur kan hindre informasjonsflyt.",
+    "solution": "Lokalt nettverk for grunnleggende meldingskommunikasjon.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 9"
+    ]
+  },
+  {
+    "id": "year2026-skvis",
+    "name": "Skvis",
+    "url": null,
+    "problem": "Malingsspann er upraktiske å helle fra, lukke og oppbevare.",
+    "solution": "Fleksibel malingsemballasje med kork for kontrollert helling.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Minisyretest · gruppe 2"
+    ]
+  },
+  {
+    "id": "year2026-luftambulansejournal",
+    "name": "Journalføring i luftambulansen",
+    "url": null,
+    "problem": "Håndskrevne notater må etterregistreres; mottaket får lite informasjon underveis.",
+    "solution": "Enhet som samler måledata lokalt og synkroniserer til journal og mottak.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 1 · gruppe 1"
+    ]
+  },
+  {
+    "id": "year2026-sally",
+    "name": "SALLY",
+    "url": null,
+    "problem": "Frivillige dyrehjelpesentre bruker mye tid på koordinering mellom separate systemer.",
+    "solution": "Felles plattform for dyreprofiler, fosterhjem, oppgaver, vaktlister og utstyr.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 1 · gruppe 2"
+    ]
+  },
+  {
+    "id": "year2026-freeher",
+    "name": "freeHer",
+    "url": null,
+    "problem": "Tilgang til menstruasjonsprodukter varierer, mens annonsører søker avgrensede målgrupper.",
+    "solution": "Gratis bind og tamponger fra annonsefinansierte dispensere.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 1 · gruppe 3"
+    ]
+  },
+  {
+    "id": "year2026-clean-the-cup",
+    "name": "Clean the Cup",
+    "url": null,
+    "problem": "Private kaffekopper kan skape hygieniske og praktiske utfordringer i kaféflyten.",
+    "solution": "Kompakt koppvasker med atskilt uren og ren side.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 1 · gruppe 4"
+    ]
+  },
+  {
+    "id": "year2026-turgaiden",
+    "name": "turgAIden",
+    "url": null,
+    "problem": "Uerfarne toppturbrukere kan ha vanskelig for å tolke skred-, vær- og terrenginformasjon.",
+    "solution": "KI-basert turplanlegging og tilpassede forslag; sikkerhet ikke validert.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 1 · gruppe 5"
+    ]
+  },
+  {
+    "id": "year2026-fitted",
+    "name": "Fitted",
+    "url": null,
+    "problem": "Feil størrelse og passform gir returer og merkostnader i klesnetthandel.",
+    "solution": "Verktøy for bedre formidling og anbefaling av størrelse og passform før kjøp.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 1 · gruppe 7"
+    ]
+  },
+  {
+    "id": "year2026-praksisprofil",
+    "name": "Praksisprofil",
+    "url": null,
+    "problem": "Manuell fordeling av praksisplasser gir begrenset oversikt og sen informasjon.",
+    "solution": "Verktøy for oversikt og matching av studenter og praksissteder.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 1 · gruppe 8"
+    ]
+  },
+  {
+    "id": "year2026-greenlens",
+    "name": "GreenLens",
+    "url": null,
+    "problem": "Kapitalforvaltere kvalitetssikrer fondsmarkedsføring manuelt mot dokumentasjon og regelverk.",
+    "solution": "KI-tjeneste som markerer mulige avvik og foreslår ordlyd med kildehenvisninger.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 1 · gruppe 9"
+    ]
+  },
+  {
+    "id": "year2026-kalkylator",
+    "name": "Kalkylator for datasenterprosjekter",
+    "url": null,
+    "problem": "Uavklarte krav gjør kalkyle og fremdriftsplanlegging krevende.",
+    "solution": "KI-kopilot som kobler kravkartlegging, prosjektdata, kalkyle og fremdrift.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 2 · gruppe 1"
+    ]
+  },
+  {
+    "id": "year2026-eierskifte",
+    "name": "Eierskifte i små bedrifter",
+    "url": null,
+    "problem": "Småbedriftseiere uten arvtaker finner ikke alltid en kjøper, mens nye ledere mangler kapital.",
+    "solution": "Formidling mellom selger, ny leder og investor med provisjon ved gjennomført salg.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 2 · gruppe 4"
+    ]
+  },
+  {
+    "id": "year2026-wrasse",
+    "name": "Wrasse",
+    "url": null,
+    "problem": "Nedsenkbare merder trenger fortsatt kostbar heving og håndtering for avlusing.",
+    "solution": "Behandlingsmodul for løpende lusekontroll mens merden står nedsenket.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 2 · gruppe 7"
+    ]
+  },
+  {
+    "id": "year2026-ombruksmaterialer",
+    "name": "Ombruk av byggematerialer",
+    "url": null,
+    "problem": "Materialer kastes når kvalitet, dokumentasjon og levering ikke er koordinert.",
+    "solution": "Tjeneste for demontering, klargjøring og levering av én materialtype.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 2 · gruppe 8"
+    ]
+  },
+  {
+    "id": "year2026-econox",
+    "name": "EcoNox",
+    "url": null,
+    "problem": "Nitrogenrikt rejektvann må renses, mens gjødselproduksjon krever energi.",
+    "solution": "Containerbasert inndamping med varmegjenvinning som konsentrerer rejektvann til gjødsel.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 2 · gruppe 9"
+    ]
+  },
+  {
+    "id": "year2026-kveitekamera",
+    "name": "KI-kamera for kveiteoppdrett",
+    "url": null,
+    "problem": "Oppdrettere mangler løpende oversikt over antall, størrelse og tilstand uten å håndtere fisken.",
+    "solution": "Kamera og analyse tilpasset flatfisk som følger kveita i vannet.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 3 · gruppe 3"
+    ]
+  },
+  {
+    "id": "year2026-anvinn",
+    "name": "Anvinn",
+    "url": null,
+    "problem": "Entreprenører bruker tid på kravkontroll og sammenligning av underentreprenørtilbud.",
+    "solution": "Plattform for anbudsanalyse, forespørsler og strukturering av tilbud.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 3 · gruppe 4"
+    ]
+  },
+  {
+    "id": "year2026-thrustissues",
+    "name": "ThrustIssues",
+    "url": null,
+    "problem": "Rakettprodusenter kan mangle ferdige, kvalifiserte komponenter.",
+    "solution": "Undersøker en underleverandørrolle til europeiske rakettprodusenter.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 3 · gruppe 5"
+    ],
+    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med Astra uten dokumentasjon på at de er samme case."
+  },
+  {
+    "id": "year2026-hydrosteel",
+    "name": "HydroSteel",
+    "url": null,
+    "problem": "Varierende hydrogenproduksjon møter behov for jevn forsyning og reserve.",
+    "solution": "Utleie av metallhydridbasert hydrogenlager med service og betaling for bruk.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 3 · gruppe 6"
+    ]
+  },
+  {
+    "id": "year2026-heidrun",
+    "name": "Heidrun",
+    "url": null,
+    "problem": "Eiendomsaktører bruker tid på å finne relevante leietakerbedrifter og kontaktroller.",
+    "solution": "Abonnement på sammenstilt bedriftsinformasjon og oppdaterte kontaktroller.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 3 · gruppe 7"
+    ]
+  },
+  {
+    "id": "year2026-digimine",
+    "name": "DigiMine",
+    "url": null,
+    "problem": "Oppredningsverk har begrenset forhåndsinformasjon om varierende malmkvalitet.",
+    "solution": "Digital tvilling som følger malm fra salve til oppredning gjennom data og modeller.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 3 · gruppe 8"
+    ],
+    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med Pitfall uten dokumentasjon på at de er samme case."
+  },
+  {
+    "id": "year2026-remote-sensing-oscilloscope",
+    "name": "Remote Sensing Oscilloscope",
+    "url": null,
+    "problem": "Korte elektriske signaler er krevende å registrere i noen eksperimentmiljøer.",
+    "solution": "Optisk overføring og tidsstrekking slik at langsommere elektronikk kan registrere signalene.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 4 (CERN) · gruppe 4"
+    ]
+  },
+  {
+    "id": "year2026-heliosense",
+    "name": "HelioSense – Accurate2A",
+    "url": null,
+    "problem": "Noen rominstrumenter trenger måling av svært svake elektriske strømmer.",
+    "solution": "Målemodul basert på CERNs Accurate2A-brikke; kommersiell videreføring ikke anbefalt i rapporten.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 4 (CERN) · gruppe 5"
+    ]
+  },
+  {
+    "id": "year2026-ramanlaser",
+    "name": "Single-frequency Raman-laser",
+    "url": null,
+    "problem": "Noen målemetoder trenger en renere enkeltfrekvent laserstråle.",
+    "solution": "CERN-teknologi som konverterer en flerfrekvent laser til én frekvens.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 4 (CERN) · gruppe 6"
+    ]
+  },
+  {
+    "id": "year2026-i2pacl",
+    "name": "I2PACL CO₂-kjøling",
+    "url": null,
+    "problem": "Spesialiserte laboratorier kan trenge stabil lav temperatur og avstand til aktive kjølekomponenter.",
+    "solution": "CERNs CO₂-kjølesystem med små, lange kjølelinjer og fjernplasserte komponenter.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 4 (CERN) · gruppe 7"
+    ]
+  },
+  {
+    "id": "year2026-playfinity",
+    "name": "Playfinity",
+    "url": null,
+    "problem": "Digitale aktiviteter kan konkurrere med fysisk aktivitet hos barn og familier.",
+    "solution": "Sensorbaserte spill som kobler fysisk lek til digitale spill.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 5 · gruppe 2"
+    ]
+  },
+  {
+    "id": "year2026-kalli",
+    "name": "KÅLLI",
+    "url": null,
+    "problem": "Laboratoriesvar om E. coli ved badeplasser kommer etter at folk kan ha badet.",
+    "solution": "Prognoser og målinger for tidligere varsel; rapporten anbefaler ikke kommersiell videreføring.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 5 · gruppe 4"
+    ]
+  },
+  {
+    "id": "year2026-etter5",
+    "name": "etter5",
+    "url": null,
+    "problem": "Små håndverkeroppdrag er krevende å finne, prise og administrere.",
+    "solution": "Markedsplass med fagutdannede håndverkere, fakturering og dokumentasjon.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 5 · gruppe 1"
+    ]
+  },
+  {
+    "id": "year2026-edaptic",
+    "name": "Edaptic",
+    "url": null,
+    "problem": "Undervisere ser sent hva studentene forstår, og KI kan gjøre det lettere å hoppe over læringen.",
+    "solution": "KI-basert læringsplattform med innsikt for underviserne.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 5 · gruppe 3"
+    ]
+  },
+  {
+    "id": "year2026-kiyo",
+    "name": "KIYO",
+    "url": null,
+    "problem": "Små klesmerker trenger lavere minsteordre og fleksibel utvikling og supplering.",
+    "solution": "B2B-tjeneste for programmering, utvikling og produksjon av 3D-strikkede plagg.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 5 · gruppe 6"
+    ],
+    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med AMbridge uten dokumentasjon på at de er samme case."
+  },
+  {
+    "id": "year2026-forretningsforsel",
+    "name": "KI-basert forretningsførsel",
+    "url": null,
+    "problem": "Forvaltning av borettslag og sameier er arbeidskrevende og har begrenset skalaeffekt.",
+    "solution": "Forretningsførsel med KI og egen programvare; utestet visjon etter Coop-pivot.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 6 · gruppe 1"
+    ]
+  },
+  {
+    "id": "year2026-ammeboksen",
+    "name": "AmmeBoksen",
+    "url": null,
+    "problem": "Ammende ansatte mangler ofte et skjermet, låsbart og hygienisk sted på jobb.",
+    "solution": "Tilrettelagt amme- og pumperom som kan plasseres på arbeidsplassen.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 6 · gruppe 3"
+    ]
+  },
+  {
+    "id": "year2026-foni",
+    "name": "Foni",
+    "url": null,
+    "problem": "Kunnskap om arbeidsprosesser sitter hos ansatte og er tidkrevende å kartlegge.",
+    "solution": "KI-intervjuer som lager prosesskart, kunnskapsbase og prioriterte forbedringsforslag.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 6 · gruppe 6"
+    ]
+  },
+  {
+    "id": "year2026-kamskjellrov",
+    "name": "Kamskjellhøsting med undervannsrobot",
+    "url": null,
+    "problem": "Yrkesdykking etter kamskjell gir kostnader, risiko og begrenset fangsttid.",
+    "solution": "Standard ROV med eget plukkeverktøy og datasyn for skånsom høsting.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 6 · gruppe 7"
+    ]
+  },
+  {
+    "id": "year2026-blikk",
+    "name": "Blikk – tilknytning på vilkår",
+    "url": null,
+    "problem": "Manuell håndheving av fleksible strømtilknytninger begrenser kapasiteten til nettselskapene.",
+    "solution": "RTU-boks som mottar signaler og begrenser prioriterte laster fremfor full utkobling.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 6 · gruppe 8"
+    ]
+  },
+  {
+    "id": "year2026-silent-speech",
+    "name": "Silent speech (2026)",
+    "url": null,
+    "problem": "Tastatur og vanlig tale passer ikke i alle situasjoner for styring av teknologi.",
+    "solution": "Undersøker lydløs talestyring fra kroppssignaler eller kamera; ytelse og betalingsvilje uavklart.",
+    "assessment": "? · Oppsummering av årets rapport. Ikke gitt en selvstendig A/B/C-vurdering; ytelse, betalingsvilje og markedsanslag er ikke uavhengig verifisert.",
+    "source": "Årets rapport (2026)",
+    "grade": "?",
+    "reports": [
+      "Syretest 6 · gruppe 9"
+    ]
+  }
+]
