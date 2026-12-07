@@ -1,0 +1,529 @@
+'use strict';
+
+const API = '/es-kartlegging/api';
+const columns = [['inbox', 'Idebank'], ['discuss', 'Til diskusjon'], ['validate', 'Undersøkes'], ['selected', 'Valgt'], ['archived', 'Lagt bort']];
+let cases = [],
+  states = new Map(),
+  pending = new Set(),
+  polling = false,
+  epoch = 0,
+  lastSignature = '',
+  ready = false;
+const noteDrafts = new Map();
+const ratingErrors = new Map();
+let noteEditor = null;
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+function syncMessage(text) {
+  let error = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  $('sync').textContent = text;
+  $('sync').dataset.error = error;
+}
+function replaceChildren(parent) {
+  parent.textContent = '';
+  for (var _len = arguments.length, children = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+    children[_key - 1] = arguments[_key];
+  }
+  parent.append(...children);
+}
+async function fetchWithTimeout(url) {
+  let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  let timer;
+  const timeout = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      const error = new Error('Forespørselen tok for lang tid');
+      error.name = 'TimeoutError';
+      reject(error);
+      if (controller) controller.abort();
+    }, 10000);
+  });
+  try {
+    return await Promise.race([fetch(url, {
+      cache: 'no-store',
+      ...options,
+      ...(controller ? {
+        signal: controller.signal
+      } : {})
+    }), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function closeDetail() {
+  const dialog = $('detail');
+  if (typeof dialog.close === 'function') closeDetail();else dialog.removeAttribute('open');
+  const backdrop = $('legacyBackdrop');
+  if (backdrop) backdrop.remove();
+}
+function openDetail() {
+  const dialog = $('detail');
+  if (typeof dialog.showModal === 'function') {
+    dialog.showModal();
+    return;
+  }
+  const backdrop = el('div', null, 'legacy-backdrop');
+  backdrop.id = 'legacyBackdrop';
+  backdrop.onclick = closeDetail;
+  document.body.append(backdrop);
+  dialog.classList.add('legacy-dialog');
+  dialog.setAttribute('open', '');
+  dialog.setAttribute('role', 'dialog');
+  dialog.setAttribute('aria-modal', 'true');
+  $('closeDetail').focus();
+}
+function render() {
+  var _document$activeEleme, _document$activeEleme2;
+  const q = $('search').value.trim().toLocaleLowerCase('nb');
+  const rating = $('rating').value;
+  const year = $('year').value;
+  const visible = cases.filter(c => {
+    var _states$get, _states$get2;
+    return (!year || c.year === year) && (!rating || (rating === 'unrated' ? ((_states$get = states.get(c.id)) === null || _states$get === void 0 ? void 0 : _states$get.rating) == null : ((_states$get2 = states.get(c.id)) === null || _states$get2 === void 0 ? void 0 : _states$get2.rating) === Number(rating))) && (!q || [c.name, c.problem, c.solution].join(' ').toLocaleLowerCase('nb').includes(q));
+  });
+  $('total').textContent = visible.length;
+  $('caseCountLabel').textContent = 'av ' + cases.length + ' caser';
+  const focus = (_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 || (_document$activeEleme = _document$activeEleme.dataset) === null || _document$activeEleme === void 0 ? void 0 : _document$activeEleme.caseId;
+  const starFocus = $('board').contains(document.activeElement) && (_document$activeEleme2 = document.activeElement) !== null && _document$activeEleme2 !== void 0 && (_document$activeEleme2 = _document$activeEleme2.dataset) !== null && _document$activeEleme2 !== void 0 && _document$activeEleme2.ratingValue ? {
+    id: document.activeElement.closest('[data-rating-id]').dataset.ratingId,
+    value: document.activeElement.dataset.ratingValue
+  } : null;
+  replaceChildren($('board'));
+  for (const [status, title] of columns) {
+    const section = el('section', null, 'column');
+    section.dataset.status = status;
+    const cards = visible.filter(c => {
+      var _states$get3;
+      return (((_states$get3 = states.get(c.id)) === null || _states$get3 === void 0 ? void 0 : _states$get3.status) || 'inbox') === status;
+    });
+    const h = el('h2', title);
+    h.append(el('span', String(cards.length), 'count'));
+    section.append(h);
+    const container = el('div', null, 'cards');
+    for (const c of cards) {
+      var _states$get4;
+      const card = el('article', null, 'card');
+      card.dataset.id = c.id;
+      card.draggable = ready && !pending.has(c.id);
+      card.setAttribute('aria-busy', pending.has(c.id));
+      card.append(el('span', c.year === '2026' ? '2026' : 'Tidligere', 'year-badge'));
+      card.onclick = e => {
+        if (!e.target.closest('button,select,label,a')) showDetail(c);
+      };
+      const heading = el('h3');
+      const open = el('button', c.name, 'open');
+      open.onclick = () => showDetail(c);
+      heading.append(open);
+      card.append(heading, el('p', c.problem));
+      buildRating(c, card);
+      if ((_states$get4 = states.get(c.id)) !== null && _states$get4 !== void 0 && _states$get4.notes) card.append(el('small', '✎ Felles notat', 'note-indicator'));
+      const label = el('label', 'Status');
+      const select = el('select');
+      select.dataset.caseId = c.id;
+      select.setAttribute('aria-label', 'Status for ' + c.name);
+      for (const [v, t] of columns) {
+        const o = el('option', t);
+        o.value = v;
+        select.append(o);
+      }
+      select.value = status;
+      select.disabled = !ready || pending.has(c.id);
+      select.onchange = () => move(c.id, select.value);
+      label.append(select);
+      card.append(label);
+      card.ondragstart = e => {
+        e.dataTransfer.setData('text/plain', c.id);
+        e.dataTransfer.effectAllowed = 'move';
+      };
+      container.append(card);
+    }
+    section.ondragover = e => e.preventDefault();
+    section.ondrop = e => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData('text/plain');
+      if (cases.some(c => c.id === id) && ready && !pending.has(id)) move(id, status);
+    };
+    section.append(container);
+    $('board').append(section);
+  }
+  syncRatingWidgets();
+  if (starFocus) {
+    var _group$querySelector;
+    const group = [...$('board').querySelectorAll('[data-rating-id]')].find(g => g.dataset.ratingId === starFocus.id);
+    group === null || group === void 0 || (_group$querySelector = group.querySelector('[data-rating-value="' + starFocus.value + '"]')) === null || _group$querySelector === void 0 || _group$querySelector.focus({
+      preventScroll: true
+    });
+  }
+  if (focus) {
+    const s = [...document.querySelectorAll('select[data-case-id]')].find(s => s.dataset.caseId === focus);
+    s === null || s === void 0 || s.focus({
+      preventScroll: true
+    });
+  }
+}
+function showDetail(c) {
+  var _c$reports;
+  const d = $('detailContent');
+  replaceChildren(d, el('span', c.source, 'source-label'), el('h2', c.name), el('p', c.year === '2026' ? '2026 · Fra årets syretestrapporter' : 'Tidligere · Fra vurderingsdokumentet'));
+  for (const [label, text] of [['Problem', c.problem], ['Løsning', c.solution]]) d.append(el('h3', label), el('p', text));
+  buildRating(c, d, true);
+  buildNoteEditor(c, d);
+  if ((_c$reports = c.reports) !== null && _c$reports !== void 0 && _c$reports.length) d.append(el('h3', 'Årets rapporter'), el('p', c.reports.join(' · ')));
+  if (c.url) {
+    const preview = el('button', 'Forhåndsvis originaloppføringen');
+    preview.type = 'button';
+    preview.setAttribute('aria-expanded', 'false');
+    preview.onclick = () => {
+      const existing = d.querySelector('iframe');
+      if (existing) {
+        existing.remove();
+        preview.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      const frame = el('iframe');
+      frame.title = 'Forhåndsvisning: ' + c.name;
+      frame.src = c.url;
+      frame.referrerPolicy = 'no-referrer';
+      frame.className = 'source-preview';
+      d.append(frame);
+      preview.setAttribute('aria-expanded', 'true');
+    };
+    d.append(preview);
+  }
+  openDetail();
+  syncRatingWidgets();
+}
+function buildRating(c, container) {
+  let detail = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+  const section = el('section', null, 'rating-widget');
+  section.dataset.ratingId = c.id;
+  if (detail) section.append(el('h3', 'Lagets stjernevurdering'));
+  const group = el('div', null, 'rating-stars');
+  group.setAttribute('role', 'radiogroup');
+  group.setAttribute('aria-label', 'Stjerner for ' + c.name);
+  for (let value = 1; value <= 5; value++) {
+    const button = el('button', '☆', 'star');
+    button.type = 'button';
+    button.dataset.ratingValue = value;
+    button.setAttribute('role', 'radio');
+    button.setAttribute('aria-label', value + ' av 5 stjerner');
+    button.onclick = () => setRating(c.id, value);
+    button.onkeydown = e => {
+      const keys = {
+        ArrowRight: Math.min(5, value + 1),
+        ArrowUp: Math.min(5, value + 1),
+        ArrowLeft: Math.max(1, value - 1),
+        ArrowDown: Math.max(1, value - 1),
+        Home: 1,
+        End: 5
+      };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      group.querySelector('[data-rating-value="' + keys[e.key] + '"]').focus();
+      setRating(c.id, keys[e.key]);
+    };
+    group.append(button);
+  }
+  const caption = el('small', null, 'rating-caption');
+  caption.setAttribute('aria-live', 'polite');
+  const message = el('small', null, 'rating-message');
+  message.setAttribute('role', 'status');
+  section.append(group, caption, message);
+  if (detail) {
+    const clear = el('button', 'Fjern stjernevurdering', 'clear-rating');
+    clear.type = 'button';
+    clear.onclick = () => setRating(c.id, null);
+    section.append(clear);
+  }
+  container.append(section);
+}
+function syncRatingWidgets() {
+  for (const widget of document.querySelectorAll('[data-rating-id]')) {
+    const current = states.get(widget.dataset.ratingId),
+      rating = current === null || current === void 0 ? void 0 : current.rating;
+    for (const star of widget.querySelectorAll('.star')) {
+      const value = Number(star.dataset.ratingValue);
+      star.textContent = rating >= value ? '★' : '☆';
+      star.classList.toggle('filled', rating >= value);
+      star.setAttribute('aria-checked', rating === value);
+      star.tabIndex = value === (rating || 1) ? 0 : -1;
+      star.disabled = !ready || pending.has(widget.dataset.ratingId);
+    }
+    widget.querySelector('.rating-caption').textContent = rating ? rating + ' av 5 · Felles vurdering' : 'Ikke vurdert';
+    widget.querySelector('.rating-message').textContent = ratingErrors.get(widget.dataset.ratingId) || '';
+    const clear = widget.querySelector('.clear-rating');
+    if (clear) clear.disabled = !ready || rating == null || pending.has(widget.dataset.ratingId);
+  }
+}
+async function setRating(id, rating) {
+  if (pending.has(id) || !states.has(id)) return;
+  pending.add(id);
+  epoch++;
+  ratingErrors.delete(id);
+  syncRatingWidgets();
+  $('feedback').textContent = '';
+  try {
+    const res = await fetchWithTimeout(API, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        id,
+        rating,
+        rating_revision: states.get(id).rating_revision || 0
+      })
+    });
+    const data = await res.json();
+    if (data.card) states.set(id, data.card);
+    if (!res.ok) throw Error(data.error || 'Kunne ikke lagre stjernene. Prøv igjen.');
+    syncMessage('● Stjernevurderingen er lagret for alle');
+  } catch (e) {
+    const message = e.name === 'TimeoutError' ? 'Kunne ikke bekrefte stjernevurderingen. Henter felles vurdering på nytt.' : e.message;
+    ratingErrors.set(id, message);
+    $('feedback').textContent = message;
+    syncMessage('Stjernevurderingen må kontrolleres', true);
+  } finally {
+    pending.delete(id);
+    epoch++;
+    lastSignature = '';
+    render();
+    syncRatingWidgets();
+    await poll();
+  }
+}
+function buildNoteEditor(c, container) {
+  const current = states.get(c.id),
+    draft = noteDrafts.get(c.id);
+  const section = el('section', null, 'note-editor');
+  const label = el('label', 'Felles notat');
+  const input = el('textarea');
+  input.id = 'caseNotes';
+  input.maxLength = 5000;
+  input.rows = 5;
+  input.placeholder = 'Skriv vurderinger, spørsmål eller neste steg …';
+  input.value = draft ? draft.text : (current === null || current === void 0 ? void 0 : current.notes) || '';
+  label.htmlFor = input.id;
+  label.append(input);
+  const hint = el('p', 'Lagres for alle som bruker tavlen. Maks 5000 tegn.', 'note-hint');
+  const message = el('p', null, 'note-message');
+  message.setAttribute('role', 'status');
+  const save = el('button', 'Lagre notat');
+  save.type = 'button';
+  const conflict = el('div', null, 'note-conflict');
+  conflict.hidden = true;
+  const remote = el('pre');
+  const reload = el('button', 'Erstatt utkastet med felles notat');
+  reload.type = 'button';
+  conflict.append(el('p', 'Felles notat er endret. Sammenlign med teksten din før du fortsetter:'), remote, reload);
+  section.append(label, hint, save, message, conflict);
+  container.append(section);
+  noteEditor = {
+    id: c.id,
+    input,
+    message,
+    save,
+    conflict,
+    remote,
+    saving: false,
+    revision: draft ? draft.revision : (current === null || current === void 0 ? void 0 : current.note_revision) || 0
+  };
+  input.oninput = () => {
+    noteDrafts.set(c.id, {
+      text: input.value,
+      revision: noteEditor.revision
+    });
+    message.textContent = 'Ulagrede endringer';
+    syncNoteEditor();
+  };
+  save.onclick = () => saveNote(noteEditor);
+  reload.onclick = () => {
+    const state = states.get(c.id);
+    if (!state) return;
+    noteDrafts.delete(c.id);
+    input.value = state.notes || '';
+    noteEditor.revision = state.note_revision || 0;
+    message.textContent = 'Felles notat hentet';
+    syncNoteEditor();
+  };
+  syncNoteEditor();
+}
+function syncNoteEditor() {
+  const editor = noteEditor;
+  if (!editor) return;
+  const current = states.get(editor.id);
+  if (!current) return;
+  const draft = noteDrafts.get(editor.id);
+  if (!draft && !editor.saving) {
+    editor.input.value = current.notes || '';
+    editor.revision = current.note_revision || 0;
+  }
+  const conflict = !!draft && editor.revision !== (current.note_revision || 0);
+  editor.conflict.hidden = !conflict;
+  editor.remote.textContent = current.notes || '(Tomt notat)';
+  editor.input.disabled = editor.saving || !ready;
+  editor.save.disabled = editor.saving || !ready || !draft || conflict;
+  if (conflict) editor.message.textContent = 'Endret av en annen bruker. Din tekst er beholdt.';
+}
+async function saveNote(editor) {
+  if (editor.saving || !noteDrafts.has(editor.id)) return;
+  editor.saving = true;
+  pending.add(editor.id);
+  epoch++;
+  syncNoteEditor();
+  editor.message.textContent = 'Lagrer …';
+  try {
+    const res = await fetchWithTimeout(API, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        id: editor.id,
+        notes: editor.input.value,
+        note_revision: editor.revision
+      })
+    });
+    const data = await res.json();
+    if (data.card) states.set(editor.id, data.card);
+    if (!res.ok) throw Error(data.error || 'Kunne ikke lagre notatet. Prøv igjen.');
+    noteDrafts.delete(editor.id);
+    editor.revision = data.card.note_revision;
+    editor.message.textContent = 'Notatet er lagret for alle';
+  } catch (e) {
+    editor.message.textContent = e.name === 'TimeoutError' ? 'Kunne ikke bekrefte lagring. Teksten din er beholdt.' : e.message;
+  } finally {
+    editor.saving = false;
+    pending.delete(editor.id);
+    epoch++;
+    lastSignature = '';
+    syncNoteEditor();
+    await poll();
+  }
+}
+async function poll() {
+  if (polling || pending.size) return;
+  polling = true;
+  const startEpoch = epoch;
+  try {
+    const res = await fetchWithTimeout(API, {
+      cache: 'no-store'
+    });
+    if (!res.ok) throw Error();
+    const data = await res.json();
+    if (!Array.isArray(data.cards) || cases.some(c => !data.cards.some(r => r.case_id === c.id))) throw Error();
+    if (startEpoch !== epoch || pending.size) return;
+    const signature = JSON.stringify(data.cards);
+    states = new Map(data.cards.map(c => [c.case_id, c]));
+    ready = true;
+    if (signature !== lastSignature) {
+      lastSignature = signature;
+      render();
+    }
+    syncNoteEditor();
+    syncRatingWidgets();
+    syncMessage('● Felles tavle · Synkronisert ' + new Date().toLocaleTimeString('nb-NO'));
+  } catch {
+    syncMessage('Frakoblet · Prøver igjen automatisk', true);
+  } finally {
+    polling = false;
+  }
+}
+async function move(id, status) {
+  if (pending.has(id) || !states.has(id)) return;
+  pending.add(id);
+  epoch++;
+  render();
+  $('feedback').textContent = '';
+  try {
+    const res = await fetchWithTimeout(API, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        id,
+        status,
+        revision: states.get(id).revision
+      })
+    });
+    const data = await res.json();
+    if (data.card) states.set(id, data.card);
+    if (!res.ok) throw Error(data.error || 'Kunne ikke lagre. Prøv igjen.');
+    syncMessage('● Endringen er lagret for alle');
+  } catch (e) {
+    $('feedback').textContent = e.name === 'TimeoutError' ? 'Ukjent lagringsresultat. Henter felles status på nytt.' : e.message;
+    syncMessage('Endringen må kontrolleres', true);
+  } finally {
+    pending.delete(id);
+    epoch++;
+    lastSignature = '';
+    render();
+    await poll();
+  }
+}
+$('search').oninput = render;
+$('rating').onchange = render;
+$('year').onchange = render;
+for (const [id, list] of [['boardView', false], ['listView', true]]) $(id).onclick = () => {
+  $('board').classList.toggle('list', list);
+  $('boardView').setAttribute('aria-pressed', !list);
+  $('listView').setAttribute('aria-pressed', list);
+};
+$('closeDetail').onclick = closeDetail;
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('detail').hasAttribute('open')) closeDetail();
+});
+$('detail').addEventListener('click', e => {
+  const dialog = $('detail');
+  if (e.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) closeDetail();
+});
+let loadingCases = false;
+async function refresh() {
+  if (loadingCases) return;
+  if (!cases.length) {
+    loadingCases = true;
+    try {
+      const res = await fetchWithTimeout('/es-kartlegging/cases.json');
+      if (!res.ok) throw Error();
+      const data = await res.json();
+      if (!Array.isArray(data) || !data.length) throw Error();
+      cases = data;
+      render();
+      $('feedback').textContent = '';
+    } catch (e) {
+      cases = [];
+      console.error('ES case load:', e);
+      syncMessage('Kunne ikke hente idebanken · Prøver igjen', true);
+      $('feedback').textContent = 'Kunne ikke hente casene. Prøver igjen automatisk.';
+      return;
+    } finally {
+      loadingCases = false;
+    }
+  }
+  await poll();
+}
+(async () => {
+  setInterval(refresh, 2000);
+  window.addEventListener('pageshow', refresh);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+  await refresh();
+  try {
+    const r = await fetchWithTimeout('/es-kartlegging/reports.json');
+    if (!r.ok) throw Error();
+    const reports = await r.json();
+    replaceChildren($('reportCatalog'), el('p', reports.length + ' rapportfiler fra årets syretester. Overlapp kobles til samme case.'));
+    for (const r of reports) $('reportCatalog').append(el('div', r.file + (r.caseId ? ' · Koblet til case' : ' · Ikke sikkert koblet'), 'report'));
+  } catch {
+    $('reportCatalog').textContent = 'Rapportoversikten oppdateres.';
+  }
+})();
