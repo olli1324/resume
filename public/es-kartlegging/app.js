@@ -76,6 +76,12 @@ async function move(id,status){
 $('search').oninput=render;$('grade').onchange=render;$('year').onchange=render;
 for(const [id,list] of [['boardView',false],['listView',true]])$(id).onclick=()=>{$('board').classList.toggle('list',list);$('boardView').setAttribute('aria-pressed',!list);$('listView').setAttribute('aria-pressed',list);};
 $('closeDetail').onclick=()=>$('detail').close();
+$('detail').addEventListener('click',e=>{
+ const dialog=$('detail');
+ if(e.target!==dialog)return;
+ const bounds=dialog.getBoundingClientRect();
+ if(e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom)dialog.close();
+});
 (async()=>{
  try{const res=await fetch('/es-kartlegging/cases.json');if(!res.ok)throw Error();cases=await res.json();render();await poll();setInterval(poll,2000);}
  catch{$('feedback').textContent='Kunne ikke hente idebanken. Last siden på nytt.';}
