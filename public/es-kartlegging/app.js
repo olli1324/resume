@@ -57,17 +57,22 @@ function openDetail(){
  document.body.append(backdrop);dialog.classList.add('legacy-dialog');dialog.setAttribute('open','');dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');$('closeDetail').focus();
 }
 
+function averageRating(current){
+ const ratings=(current?.personal_ratings||[]).filter(r=>r.rating!=null);
+ return ratings.length?ratings.reduce((sum,r)=>sum+r.rating,0)/ratings.length:null;
+}
 function render(){
  const q=$('search').value.trim().toLocaleLowerCase('nb');const rating=$('rating').value;const year=$('year').value;
  const visible=cases.filter(c=>(!year||c.year===year)&&(!rating||(rating==='unrated'?myRating(states.get(c.id))?.rating==null:myRating(states.get(c.id))?.rating===Number(rating)))&&(!q||[c.name,c.problem,c.solution].join(' ').toLocaleLowerCase('nb').includes(q)));
+ if($('sort').value==='average')visible.sort((a,b)=>(averageRating(states.get(b.id))??-1)-(averageRating(states.get(a.id))??-1));
  $('total').textContent=visible.length;
  $('caseCountLabel').textContent='av '+cases.length+' caser';
  const focus=document.activeElement?.dataset?.caseId;
  const starFocus=$('board').contains(document.activeElement)&&document.activeElement?.dataset?.ratingValue?{id:document.activeElement.closest('[data-rating-id]').dataset.ratingId,value:document.activeElement.dataset.ratingValue}:null;
  replaceChildren($('board'));
- for(const [status,title] of columns){
+ for(const [status,title] of ($('board').classList.contains('list')?[['all','Alle caser']]:columns)){
   const section=el('section',null,'column');section.dataset.status=status;
-  const cards=visible.filter(c=>(states.get(c.id)?.status||'inbox')===status);
+  const cards=status==='all'?visible:visible.filter(c=>(states.get(c.id)?.status||'inbox')===status);
   const h=el('h2',!ready&&status==='inbox'?'Venter på fellesstatus':title);h.append(el('span',String(cards.length),'count'));section.append(h);
   const container=el('div',null,'cards');
   for(const c of cards){
@@ -78,11 +83,11 @@ function render(){
    buildRating(c,card);
    if(states.get(c.id)?.notes)card.append(el('small','✎ Felles notat','note-indicator'));
    const label=el('label','Status');const select=el('select');select.dataset.caseId=c.id;select.setAttribute('aria-label','Status for '+c.name);
-   for(const [v,t] of columns){const o=el('option',t);o.value=v;select.append(o);}select.value=status;select.disabled=!ready||pending.has(c.id);
+   for(const [v,t] of columns){const o=el('option',t);o.value=v;select.append(o);}select.value=states.get(c.id)?.status||'inbox';select.disabled=!ready||pending.has(c.id);
    select.onchange=()=>move(c.id,select.value);label.append(select);card.append(label);
    card.ondragstart=e=>{e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move';};container.append(card);
   }
-  section.ondragover=e=>e.preventDefault();section.ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');if(cases.some(c=>c.id===id)&&ready&&!pending.has(id))move(id,status);};
+  section.ondragover=e=>e.preventDefault();section.ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');if(columns.some(c=>c[0]===status)&&cases.some(c=>c.id===id)&&ready&&!pending.has(id))move(id,status);};
   section.append(container);$('board').append(section);
  }
  syncRatingWidgets();
@@ -238,8 +243,8 @@ async function move(id,status){
 $('participantForm').onsubmit=registerParticipant;
 window.addEventListener('storage',e=>{if(e.key==='esParticipantId'){participantId=e.newValue||'';syncParticipantView();render();}});
 syncParticipantView();
-$('search').oninput=render;$('rating').onchange=render;$('year').onchange=render;
-for(const [id,list] of [['boardView',false],['listView',true]])$(id).onclick=()=>{$('board').classList.toggle('list',list);$('boardView').setAttribute('aria-pressed',!list);$('listView').setAttribute('aria-pressed',list);};
+$('search').oninput=render;$('rating').onchange=render;$('year').onchange=render;$('sort').onchange=render;
+for(const [id,list] of [['boardView',false],['listView',true]])$(id).onclick=()=>{$('board').classList.toggle('list',list);$('boardView').setAttribute('aria-pressed',!list);$('listView').setAttribute('aria-pressed',list);render();};
 $('closeDetail').onclick=closeDetail;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('detail').hasAttribute('open'))closeDetail();});
 $('detail').addEventListener('click',e=>{

@@ -147,6 +147,10 @@ function openDetail() {
   dialog.setAttribute('aria-modal', 'true');
   $('closeDetail').focus();
 }
+function averageRating(current) {
+  const ratings = ((current === null || current === void 0 ? void 0 : current.personal_ratings) || []).filter(r => r.rating != null);
+  return ratings.length ? ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length : null;
+}
 function render() {
   var _document$activeEleme, _document$activeEleme2;
   const q = $('search').value.trim().toLocaleLowerCase('nb');
@@ -156,6 +160,10 @@ function render() {
     var _myRating, _myRating2;
     return (!year || c.year === year) && (!rating || (rating === 'unrated' ? ((_myRating = myRating(states.get(c.id))) === null || _myRating === void 0 ? void 0 : _myRating.rating) == null : ((_myRating2 = myRating(states.get(c.id))) === null || _myRating2 === void 0 ? void 0 : _myRating2.rating) === Number(rating))) && (!q || [c.name, c.problem, c.solution].join(' ').toLocaleLowerCase('nb').includes(q));
   });
+  if ($('sort').value === 'average') visible.sort((a, b) => {
+    var _averageRating, _averageRating2;
+    return ((_averageRating = averageRating(states.get(b.id))) !== null && _averageRating !== void 0 ? _averageRating : -1) - ((_averageRating2 = averageRating(states.get(a.id))) !== null && _averageRating2 !== void 0 ? _averageRating2 : -1);
+  });
   $('total').textContent = visible.length;
   $('caseCountLabel').textContent = 'av ' + cases.length + ' caser';
   const focus = (_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 || (_document$activeEleme = _document$activeEleme.dataset) === null || _document$activeEleme === void 0 ? void 0 : _document$activeEleme.caseId;
@@ -164,10 +172,10 @@ function render() {
     value: document.activeElement.dataset.ratingValue
   } : null;
   replaceChildren($('board'));
-  for (const [status, title] of columns) {
+  for (const [status, title] of $('board').classList.contains('list') ? [['all', 'Alle caser']] : columns) {
     const section = el('section', null, 'column');
     section.dataset.status = status;
-    const cards = visible.filter(c => {
+    const cards = status === 'all' ? visible : visible.filter(c => {
       var _states$get;
       return (((_states$get = states.get(c.id)) === null || _states$get === void 0 ? void 0 : _states$get.status) || 'inbox') === status;
     });
@@ -176,7 +184,7 @@ function render() {
     section.append(h);
     const container = el('div', null, 'cards');
     for (const c of cards) {
-      var _states$get2;
+      var _states$get2, _states$get3;
       const card = el('article', null, 'card');
       card.dataset.id = c.id;
       card.draggable = ready && !pending.has(c.id);
@@ -201,7 +209,7 @@ function render() {
         o.value = v;
         select.append(o);
       }
-      select.value = status;
+      select.value = ((_states$get3 = states.get(c.id)) === null || _states$get3 === void 0 ? void 0 : _states$get3.status) || 'inbox';
       select.disabled = !ready || pending.has(c.id);
       select.onchange = () => move(c.id, select.value);
       label.append(select);
@@ -216,7 +224,7 @@ function render() {
     section.ondrop = e => {
       e.preventDefault();
       const id = e.dataTransfer.getData('text/plain');
-      if (cases.some(c => c.id === id) && ready && !pending.has(id)) move(id, status);
+      if (columns.some(c => c[0] === status) && cases.some(c => c.id === id) && ready && !pending.has(id)) move(id, status);
     };
     section.append(container);
     $('board').append(section);
@@ -589,10 +597,12 @@ syncParticipantView();
 $('search').oninput = render;
 $('rating').onchange = render;
 $('year').onchange = render;
+$('sort').onchange = render;
 for (const [id, list] of [['boardView', false], ['listView', true]]) $(id).onclick = () => {
   $('board').classList.toggle('list', list);
   $('boardView').setAttribute('aria-pressed', !list);
   $('listView').setAttribute('aria-pressed', list);
+  render();
 };
 $('closeDetail').onclick = closeDetail;
 document.addEventListener('keydown', e => {
