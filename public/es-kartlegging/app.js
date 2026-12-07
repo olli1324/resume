@@ -5,7 +5,7 @@ let cases=[],states=new Map(),pending=new Set(),polling=false,epoch=0,lastSignat
 const noteDrafts=new Map();
 const ratingErrors=new Map();
 let noteEditor=null;
-let participants=[],participantId='',profileBusy=false;
+let participants=[],participantId='',profileBusy=false,boardEtag='';
 try{participantId=localStorage.getItem('esParticipantId')||'';}catch{}
 function myRating(current){return (current?.personal_ratings||[]).find(r=>r.participant_id===participantId);}
 function selectedParticipant(){return participants.find(p=>p.id===participantId);}
@@ -68,7 +68,7 @@ function render(){
  for(const [status,title] of columns){
   const section=el('section',null,'column');section.dataset.status=status;
   const cards=visible.filter(c=>(states.get(c.id)?.status||'inbox')===status);
-  const h=el('h2',title);h.append(el('span',String(cards.length),'count'));section.append(h);
+  const h=el('h2',!ready&&status==='inbox'?'Venter på fellesstatus':title);h.append(el('span',String(cards.length),'count'));section.append(h);
   const container=el('div',null,'cards');
   for(const c of cards){
    const card=el('article',null,'card');card.dataset.id=c.id;card.draggable=ready&&!pending.has(c.id);card.setAttribute('aria-busy',pending.has(c.id));
@@ -209,16 +209,20 @@ async function saveNote(editor){
 async function poll(){
  if(polling||pending.size)return;polling=true;const startEpoch=epoch;
  try{
-  const res=await fetchWithTimeout(API,{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();
+  const res=await fetchWithTimeout(API,{cache:'no-store',headers:boardEtag?{'If-None-Match':boardEtag}:{}});
+  if(res.status===304){syncMessage('● Felles tavle · Synkronisert '+new Date().toLocaleTimeString('nb-NO'));return;}
+  if(!res.ok){const problem=await res.json();throw Error(problem.error||'Frakoblet · Prøver igjen automatisk');}
+  const data=await res.json();
   if(!Array.isArray(data.cards)||cases.some(c=>!data.cards.some(r=>r.case_id===c.id)))throw Error();
   if(startEpoch!==epoch||pending.size)return;
+  boardEtag=res.headers?.get('ETag')||'';
   participants=Array.isArray(data.participants)?data.participants:[];syncParticipantView();
   const signature=JSON.stringify({cards:data.cards,participants});
   states=new Map(data.cards.map(c=>[c.case_id,c]));ready=true;
   if(signature!==lastSignature){lastSignature=signature;render();}
   syncNoteEditor();syncRatingWidgets();
   syncMessage('● Felles tavle · Synkronisert '+new Date().toLocaleTimeString('nb-NO'));
- }catch{syncMessage('Frakoblet · Prøver igjen automatisk',true);}finally{polling=false;}
+ }catch(error){syncMessage(error.name==='TimeoutError'?'Frakoblet · Prøver igjen automatisk':error.message||'Frakoblet · Prøver igjen automatisk',true);}finally{polling=false;}
 }
 async function move(id,status){
  if(pending.has(id)||!states.has(id))return;
@@ -256,7 +260,7 @@ async function refresh(){
  await poll();
 }
 (async()=>{
- setInterval(refresh,2000);
+ setInterval(()=>{if(document.visibilityState!=='hidden')return refresh();},2000);
  window.addEventListener('pageshow',refresh);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
  await refresh();

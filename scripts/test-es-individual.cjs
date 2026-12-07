@@ -5,7 +5,7 @@ const rows=cases.map(c=>({case_id:c.id,status:'inbox',revision:0,notes:'',note_r
 rows[0].rating=4;rows[0].notes='Eksisterende felles notat';const participants=[];
 const tick=()=>new Promise(r=>setImmediate(r));const flush=async()=>{await tick();await tick();await tick();};
 function view(){
- const dom=new JSDOM(html,{url:'https://olivere.no/es-kartlegging/',runScripts:'outside-only'}),w=dom.window;let refresh;
+ const dom=new JSDOM(html,{url:'https://olivere.no/es-kartlegging/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;let refresh;
  w.setInterval=fn=>{refresh=fn;};w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
  w.fetch=async(url,options={})=>{
   let data,ok=true;

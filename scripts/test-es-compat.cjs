@@ -15,7 +15,7 @@ const rows = cases.map(c => ({ case_id: c.id, status: 'inbox', revision: 0, note
 const participants = [{ id: '11111111-1111-4111-8111-111111111111', name: 'Testperson' }];
 let retry, caseAttempts = 0, stallAPI = false, timerID = 0;
 const timers = new Map();
-const dom = new JSDOM(html, { url: 'https://olivere.no/es-kartlegging/', runScripts: 'outside-only' });
+const dom = new JSDOM(html, { url: 'https://olivere.no/es-kartlegging/', runScripts: 'outside-only', pretendToBeVisual: true });
 const w = dom.window;
 // Simulate missing APIs on older iPads, including browsers without request cancellation.
 w.AbortController = undefined;

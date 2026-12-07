@@ -14,7 +14,8 @@ const ratingErrors = new Map();
 let noteEditor = null;
 let participants = [],
   participantId = '',
-  profileBusy = false;
+  profileBusy = false,
+  boardEtag = '';
 try {
   participantId = localStorage.getItem('esParticipantId') || '';
 } catch {}
@@ -170,7 +171,7 @@ function render() {
       var _states$get;
       return (((_states$get = states.get(c.id)) === null || _states$get === void 0 ? void 0 : _states$get.status) || 'inbox') === status;
     });
-    const h = el('h2', title);
+    const h = el('h2', !ready && status === 'inbox' ? 'Venter på fellesstatus' : title);
     h.append(el('span', String(cards.length), 'count'));
     section.append(h);
     const container = el('div', null, 'cards');
@@ -503,13 +504,25 @@ async function poll() {
   polling = true;
   const startEpoch = epoch;
   try {
+    var _res$headers;
     const res = await fetchWithTimeout(API, {
-      cache: 'no-store'
+      cache: 'no-store',
+      headers: boardEtag ? {
+        'If-None-Match': boardEtag
+      } : {}
     });
-    if (!res.ok) throw Error();
+    if (res.status === 304) {
+      syncMessage('● Felles tavle · Synkronisert ' + new Date().toLocaleTimeString('nb-NO'));
+      return;
+    }
+    if (!res.ok) {
+      const problem = await res.json();
+      throw Error(problem.error || 'Frakoblet · Prøver igjen automatisk');
+    }
     const data = await res.json();
     if (!Array.isArray(data.cards) || cases.some(c => !data.cards.some(r => r.case_id === c.id))) throw Error();
     if (startEpoch !== epoch || pending.size) return;
+    boardEtag = ((_res$headers = res.headers) === null || _res$headers === void 0 ? void 0 : _res$headers.get('ETag')) || '';
     participants = Array.isArray(data.participants) ? data.participants : [];
     syncParticipantView();
     const signature = JSON.stringify({
@@ -525,8 +538,8 @@ async function poll() {
     syncNoteEditor();
     syncRatingWidgets();
     syncMessage('● Felles tavle · Synkronisert ' + new Date().toLocaleTimeString('nb-NO'));
-  } catch {
-    syncMessage('Frakoblet · Prøver igjen automatisk', true);
+  } catch (error) {
+    syncMessage(error.name === 'TimeoutError' ? 'Frakoblet · Prøver igjen automatisk' : error.message || 'Frakoblet · Prøver igjen automatisk', true);
   } finally {
     polling = false;
   }
@@ -617,7 +630,9 @@ async function refresh() {
   await poll();
 }
 (async () => {
-  setInterval(refresh, 2000);
+  setInterval(() => {
+    if (document.visibilityState !== 'hidden') return refresh();
+  }, 2000);
   window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) refresh();
