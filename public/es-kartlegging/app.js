@@ -19,6 +19,7 @@ function render(){
   for(const c of cards){
    const card=el('article',null,'card');card.dataset.id=c.id;card.draggable=ready&&!pending.has(c.id);card.setAttribute('aria-busy',pending.has(c.id));
    const badge=el('span',c.grade+' · '+(c.grade==='A'?'Prioriter':c.grade==='B'?'Avklar barriere':c.grade==='C'?'Lavere prioritet':'Uavklart'),'grade');badge.dataset.grade=c.grade;card.append(badge);
+   card.onclick=e=>{if(!e.target.closest('button,select,label,a'))showDetail(c);};
    const heading=el('h3');const open=el('button',c.name,'open');open.onclick=()=>showDetail(c);heading.append(open);card.append(heading,el('p',c.problem));
    const label=el('label','Status');const select=el('select');select.dataset.caseId=c.id;select.setAttribute('aria-label','Status for '+c.name);
    for(const [v,t] of columns){const o=el('option',t);o.value=v;select.append(o);}select.value=status;select.disabled=!ready||pending.has(c.id);
@@ -34,7 +35,18 @@ function showDetail(c){
  const d=$('detailContent');d.replaceChildren(el('span',c.grade+' · '+c.source,'grade'),el('h2',c.name));
  for(const [label,text] of [['Problem',c.problem],['Løsning',c.solution],['Vurdering',c.assessment]])d.append(el('h3',label),el('p',text));
  if(c.reports?.length)d.append(el('h3','Årets rapporter'),el('p',c.reports.join(' · ')));
- if(c.url){const a=el('a','Åpne originaloppføringen i Induct ↗');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';d.append(a);}
+ if(c.url){
+  const preview=el('button','Forhåndsvis originaloppføringen');
+  preview.type='button';preview.setAttribute('aria-expanded','false');
+  preview.onclick=()=>{
+   const existing=d.querySelector('iframe');
+   if(existing){existing.remove();preview.setAttribute('aria-expanded','false');return;}
+   const frame=el('iframe');frame.title='Forhåndsvisning: '+c.name;frame.src=c.url;
+   frame.referrerPolicy='no-referrer';frame.className='source-preview';
+   d.append(frame);preview.setAttribute('aria-expanded','true');
+  };
+  d.append(preview);
+ }
  $('detail').showModal();
 }
 async function poll(){
