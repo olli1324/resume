@@ -12,6 +12,75 @@ let cases = [],
 const noteDrafts = new Map();
 const ratingErrors = new Map();
 let noteEditor = null;
+let participants = [],
+  participantId = '',
+  profileBusy = false;
+try {
+  participantId = localStorage.getItem('esParticipantId') || '';
+} catch {}
+function myRating(current) {
+  return ((current === null || current === void 0 ? void 0 : current.personal_ratings) || []).find(r => r.participant_id === participantId);
+}
+function selectedParticipant() {
+  return participants.find(p => p.id === participantId);
+}
+function syncParticipantView() {
+  const selected = selectedParticipant();
+  $('currentParticipant').textContent = selected ? selected.name : 'Ingen valgt';
+  if (selected && !profileBusy && $('participantMessage').textContent.startsWith('Velg navnet ditt')) $('participantMessage').textContent = 'Navnet ditt er valgt. Stjernene lagres på deg.';
+  $('participantSubmit').disabled = profileBusy;
+  replaceChildren($('participantNames'), ...participants.map(p => {
+    const option = el('option');
+    option.value = p.name;
+    return option;
+  }));
+  if (selected && !$('participantName').value && document.activeElement !== $('participantName')) $('participantName').value = selected.name;
+}
+async function registerParticipant(e) {
+  e.preventDefault();
+  if (profileBusy) return;
+  const name = $('participantName').value.trim();
+  if (name.length < 2) {
+    $('participantMessage').textContent = 'Skriv navnet ditt først.';
+    return;
+  }
+  profileBusy = true;
+  syncParticipantView();
+  $('participantMessage').textContent = 'Henter navnet ditt …';
+  try {
+    const res = await fetchWithTimeout(API, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.participant) throw Error(data.error || 'Kunne ikke registrere navnet. Prøv igjen.');
+    epoch++;
+    lastSignature = '';
+    participantId = data.participant.id;
+    if (!participants.some(p => p.id === participantId)) participants.push(data.participant);
+    $('participantName').value = data.participant.name;
+    try {
+      localStorage.setItem('esParticipantId', participantId);
+      $('participantMessage').textContent = 'Navnet er valgt og huskes på denne enheten.';
+    } catch {
+      $('participantMessage').textContent = 'Navnet er valgt for denne fanen.';
+    }
+    ratingErrors.clear();
+    render();
+    syncRatingWidgets();
+    await poll();
+  } catch (error) {
+    $('participantMessage').textContent = error.message;
+  } finally {
+    profileBusy = false;
+    syncParticipantView();
+  }
+}
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => {
   const n = document.createElement(tag);
@@ -83,8 +152,8 @@ function render() {
   const rating = $('rating').value;
   const year = $('year').value;
   const visible = cases.filter(c => {
-    var _states$get, _states$get2;
-    return (!year || c.year === year) && (!rating || (rating === 'unrated' ? ((_states$get = states.get(c.id)) === null || _states$get === void 0 ? void 0 : _states$get.rating) == null : ((_states$get2 = states.get(c.id)) === null || _states$get2 === void 0 ? void 0 : _states$get2.rating) === Number(rating))) && (!q || [c.name, c.problem, c.solution].join(' ').toLocaleLowerCase('nb').includes(q));
+    var _myRating, _myRating2;
+    return (!year || c.year === year) && (!rating || (rating === 'unrated' ? ((_myRating = myRating(states.get(c.id))) === null || _myRating === void 0 ? void 0 : _myRating.rating) == null : ((_myRating2 = myRating(states.get(c.id))) === null || _myRating2 === void 0 ? void 0 : _myRating2.rating) === Number(rating))) && (!q || [c.name, c.problem, c.solution].join(' ').toLocaleLowerCase('nb').includes(q));
   });
   $('total').textContent = visible.length;
   $('caseCountLabel').textContent = 'av ' + cases.length + ' caser';
@@ -98,15 +167,15 @@ function render() {
     const section = el('section', null, 'column');
     section.dataset.status = status;
     const cards = visible.filter(c => {
-      var _states$get3;
-      return (((_states$get3 = states.get(c.id)) === null || _states$get3 === void 0 ? void 0 : _states$get3.status) || 'inbox') === status;
+      var _states$get;
+      return (((_states$get = states.get(c.id)) === null || _states$get === void 0 ? void 0 : _states$get.status) || 'inbox') === status;
     });
     const h = el('h2', title);
     h.append(el('span', String(cards.length), 'count'));
     section.append(h);
     const container = el('div', null, 'cards');
     for (const c of cards) {
-      var _states$get4;
+      var _states$get2;
       const card = el('article', null, 'card');
       card.dataset.id = c.id;
       card.draggable = ready && !pending.has(c.id);
@@ -121,7 +190,7 @@ function render() {
       heading.append(open);
       card.append(heading, el('p', c.problem));
       buildRating(c, card);
-      if ((_states$get4 = states.get(c.id)) !== null && _states$get4 !== void 0 && _states$get4.notes) card.append(el('small', '✎ Felles notat', 'note-indicator'));
+      if ((_states$get2 = states.get(c.id)) !== null && _states$get2 !== void 0 && _states$get2.notes) card.append(el('small', '✎ Felles notat', 'note-indicator'));
       const label = el('label', 'Status');
       const select = el('select');
       select.dataset.caseId = c.id;
@@ -202,7 +271,7 @@ function buildRating(c, container) {
   let detail = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
   const section = el('section', null, 'rating-widget');
   section.dataset.ratingId = c.id;
-  if (detail) section.append(el('h3', 'Lagets stjernevurdering'));
+  section.append(el(detail ? 'h3' : 'small', 'Din stjernevurdering', 'own-rating-label'));
   const group = el('div', null, 'rating-stars');
   group.setAttribute('role', 'radiogroup');
   group.setAttribute('aria-label', 'Stjerner for ' + c.name);
@@ -233,9 +302,10 @@ function buildRating(c, container) {
   caption.setAttribute('aria-live', 'polite');
   const message = el('small', null, 'rating-message');
   message.setAttribute('role', 'status');
-  section.append(group, caption, message);
+  const summary = el('div', null, 'ratings-summary');
+  section.append(group, caption, message, summary);
   if (detail) {
-    const clear = el('button', 'Fjern stjernevurdering', 'clear-rating');
+    const clear = el('button', 'Fjern min vurdering', 'clear-rating');
     clear.type = 'button';
     clear.onclick = () => setRating(c.id, null);
     section.append(clear);
@@ -244,30 +314,51 @@ function buildRating(c, container) {
 }
 function syncRatingWidgets() {
   for (const widget of document.querySelectorAll('[data-rating-id]')) {
+    var _myRating3;
     const current = states.get(widget.dataset.ratingId),
-      rating = current === null || current === void 0 ? void 0 : current.rating;
+      rating = (_myRating3 = myRating(current)) === null || _myRating3 === void 0 ? void 0 : _myRating3.rating;
     for (const star of widget.querySelectorAll('.star')) {
       const value = Number(star.dataset.ratingValue);
       star.textContent = rating >= value ? '★' : '☆';
       star.classList.toggle('filled', rating >= value);
       star.setAttribute('aria-checked', rating === value);
       star.tabIndex = value === (rating || 1) ? 0 : -1;
-      star.disabled = !ready || pending.has(widget.dataset.ratingId);
+      star.disabled = !ready || !selectedParticipant() || pending.has(widget.dataset.ratingId);
     }
-    widget.querySelector('.rating-caption').textContent = rating ? rating + ' av 5 · Felles vurdering' : 'Ikke vurdert';
+    widget.querySelector('.rating-caption').textContent = rating ? 'Din vurdering: ' + rating + ' av 5' : selectedParticipant() ? 'Du har ikke vurdert denne' : 'Velg navnet ditt øverst for å gi stjerner';
     widget.querySelector('.rating-message').textContent = ratingErrors.get(widget.dataset.ratingId) || '';
     const clear = widget.querySelector('.clear-rating');
-    if (clear) clear.disabled = !ready || rating == null || pending.has(widget.dataset.ratingId);
+    if (clear) clear.disabled = !ready || !selectedParticipant() || rating == null || pending.has(widget.dataset.ratingId);
+    const summary = widget.querySelector('.ratings-summary'),
+      ratings = ((current === null || current === void 0 ? void 0 : current.personal_ratings) || []).filter(r => r.rating != null);
+    const average = ratings.length ? (ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length).toFixed(1).replace('.', ',') : null;
+    replaceChildren(summary, el('p', average ? 'Snitt ' + average + ' av 5 · ' + ratings.length + ' vurdering' + (ratings.length === 1 ? '' : 'er') : 'Ingen individuelle vurderinger ennå', 'rating-average'));
+    if (participants.length) {
+      const list = el('ul', null, 'person-ratings');
+      for (const person of participants) {
+        const vote = ((current === null || current === void 0 ? void 0 : current.personal_ratings) || []).find(r => r.participant_id === person.id);
+        const row = el('li');
+        row.append(el('span', person.name + (person.id === participantId ? ' (deg)' : '')));
+        const score = el('span', vote !== null && vote !== void 0 && vote.rating ? '★'.repeat(vote.rating) + '☆'.repeat(5 - vote.rating) : 'Ikke vurdert', 'person-score');
+        if (vote !== null && vote !== void 0 && vote.rating) score.setAttribute('aria-label', vote.rating + ' av 5 stjerner');
+        row.append(score);
+        list.append(row);
+      }
+      summary.append(list);
+    }
+    if ((current === null || current === void 0 ? void 0 : current.rating) != null) summary.append(el('p', 'Tidligere fellesvurdering: ' + '★'.repeat(current.rating) + '☆'.repeat(5 - current.rating), 'legacy-rating'));
   }
 }
 async function setRating(id, rating) {
-  if (pending.has(id) || !states.has(id)) return;
+  if (pending.has(id) || !states.has(id) || !selectedParticipant()) return;
+  const voterId = participantId;
   pending.add(id);
   epoch++;
   ratingErrors.delete(id);
   syncRatingWidgets();
   $('feedback').textContent = '';
   try {
+    var _myRating4;
     const res = await fetchWithTimeout(API, {
       method: 'PATCH',
       headers: {
@@ -276,7 +367,8 @@ async function setRating(id, rating) {
       body: JSON.stringify({
         id,
         rating,
-        rating_revision: states.get(id).rating_revision || 0
+        participant_id: voterId,
+        rating_revision: ((_myRating4 = myRating(states.get(id))) === null || _myRating4 === void 0 ? void 0 : _myRating4.rating_revision) || 0
       })
     });
     const data = await res.json();
@@ -418,7 +510,12 @@ async function poll() {
     const data = await res.json();
     if (!Array.isArray(data.cards) || cases.some(c => !data.cards.some(r => r.case_id === c.id))) throw Error();
     if (startEpoch !== epoch || pending.size) return;
-    const signature = JSON.stringify(data.cards);
+    participants = Array.isArray(data.participants) ? data.participants : [];
+    syncParticipantView();
+    const signature = JSON.stringify({
+      cards: data.cards,
+      participants
+    });
     states = new Map(data.cards.map(c => [c.case_id, c]));
     ready = true;
     if (signature !== lastSignature) {
@@ -467,6 +564,15 @@ async function move(id, status) {
     await poll();
   }
 }
+$('participantForm').onsubmit = registerParticipant;
+window.addEventListener('storage', e => {
+  if (e.key === 'esParticipantId') {
+    participantId = e.newValue || '';
+    syncParticipantView();
+    render();
+  }
+});
+syncParticipantView();
 $('search').oninput = render;
 $('rating').onchange = render;
 $('year').onchange = render;

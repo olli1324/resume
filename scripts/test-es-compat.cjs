@@ -11,7 +11,8 @@ const version = crypto.createHash('sha256').update(source.trimEnd()).digest('hex
 assert(html.includes('app.compat.js?v=' + version), 'HTML must load its matching generated script');
 assert(fs.readFileSync('public/_headers', 'utf8').includes('no-cache'));
 const cases = JSON.parse(fs.readFileSync(folder + 'cases.json'));
-const rows = cases.map(c => ({ case_id: c.id, status: 'inbox', revision: 0, notes: '', note_revision: 0, rating: null, rating_revision: 0 }));
+const rows = cases.map(c => ({ case_id: c.id, status: 'inbox', revision: 0, notes: '', note_revision: 0, rating: null, rating_revision: 0, personal_ratings: [] }));
+const participants = [{ id: '11111111-1111-4111-8111-111111111111', name: 'Testperson' }];
 let retry, caseAttempts = 0, stallAPI = false, timerID = 0;
 const timers = new Map();
 const dom = new JSDOM(html, { url: 'https://olivere.no/es-kartlegging/', runScripts: 'outside-only' });
@@ -30,16 +31,23 @@ w.fetch = async (url, options = {}) => {
   assert.equal(options.cache, 'no-store');
   if (url.endsWith('cases.json') && ++caseAttempts === 1) throw Error('Temporary network failure');
   if (url.endsWith('/api') && stallAPI) return new Promise(() => {});
-  let data = url.endsWith('cases.json') ? cases : url.endsWith('reports.json') ? [] : { cards: rows };
+  let data = url.endsWith('cases.json') ? cases : url.endsWith('reports.json') ? [] : { cards: rows, participants };
   if (options.method === 'PATCH') {
     const body = JSON.parse(options.body), row = rows.find(r => r.case_id === body.id);
-    if ('rating' in body) { assert.equal(body.rating_revision, row.rating_revision); row.rating = body.rating; row.rating_revision++; }
+    if ('rating' in body) {
+      assert.equal(body.participant_id, participants[0].id);
+      let vote = row.personal_ratings.find(r => r.participant_id === body.participant_id);
+      assert.equal(body.rating_revision, vote ? vote.rating_revision : 0);
+      if (!vote) { vote = { participant_id: body.participant_id, name: participants[0].name, rating_revision: 0 }; row.personal_ratings.push(vote); }
+      vote.rating = body.rating; vote.rating_revision++;
+    }
     if ('notes' in body) { assert.equal(body.note_revision, row.note_revision); row.notes = body.notes; row.note_revision++; }
     if ('status' in body) { assert.equal(body.revision, row.revision); row.status = body.status; row.revision++; }
     data = { card: row };
   }
   return { ok: true, json: async () => JSON.parse(JSON.stringify(data)) };
 };
+w.localStorage.setItem('esParticipantId', participants[0].id);
 w.eval(source);
 const tick = () => new Promise(resolve => setImmediate(resolve));
 (async () => {
@@ -51,7 +59,8 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
   assert(w.document.querySelector('#sync').textContent.includes('Synkronisert'));
   w.document.querySelector('.card [data-rating-value="3"]').click();
   await tick(); await tick();
-  assert.equal(rows[0].rating, 3);
+  assert.equal(rows[0].personal_ratings[0].rating, 3);
+  assert.equal(rows[0].rating, null);
   w.document.querySelector('.card .open').click();
   assert(w.document.querySelector('#detail').hasAttribute('open'));
   assert(w.document.querySelector('#legacyBackdrop'));
