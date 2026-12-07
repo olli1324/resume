@@ -3,3 +3,5 @@
 .source-preview{display:block;width:100%;height:60vh;border:1px solid #d4ded1;border-radius:5px;margin-top:18px;background:white}.card{cursor:pointer}
 
 .year-badge{font-size:10px;color:#5a6e62;margin-left:8px;white-space:nowrap}
+
+.note-editor{margin:26px 0;padding:20px 0;border-top:1px solid #d4ded1;border-bottom:1px solid #d4ded1}.note-editor label{font-size:13px}.note-editor textarea{width:100%;resize:vertical;min-height:120px;padding:12px;border:1px solid #c8d6c6;border-radius:5px;font:inherit;font-size:14px;line-height:1.6;color:#18342d;background:#fff}.note-editor .note-hint,.note-editor .note-message{font-size:12px;margin:10px 0}.note-editor button:disabled{opacity:.55;cursor:default}.note-conflict{padding:12px;background:#f6eee2;border-radius:5px;margin-top:12px}.note-conflict[hidden]{display:none}.note-conflict pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;max-height:220px;overflow:auto}.note-indicator{display:block;margin:-4px 0 14px;color:#476457;font-size:11px}

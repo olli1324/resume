@@ -2,6 +2,8 @@
 const API='/es-kartlegging/api';
 const columns=[['inbox','Idebank'],['discuss','Til diskusjon'],['validate','Undersøkes'],['selected','Valgt'],['archived','Lagt bort']];
 let cases=[],states=new Map(),pending=new Set(),polling=false,epoch=0,lastSignature='',ready=false;
+const noteDrafts=new Map();
+let noteEditor=null;
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 function syncMessage(text,error=false){$('sync').textContent=text;$('sync').dataset.error=error;}
@@ -22,6 +24,7 @@ function render(){
    const badge=el('span',c.grade+' · '+(c.grade==='A'?'Prioriter':c.grade==='B'?'Avklar barriere':c.grade==='C'?'Lavere prioritet':'Uavklart'),'grade');badge.dataset.grade=c.grade;card.append(badge,el('span',c.year==='2026'?'2026':'Tidligere','year-badge'));
    card.onclick=e=>{if(!e.target.closest('button,select,label,a'))showDetail(c);};
    const heading=el('h3');const open=el('button',c.name,'open');open.onclick=()=>showDetail(c);heading.append(open);card.append(heading,el('p',c.problem));
+   if(states.get(c.id)?.notes)card.append(el('small','✎ Felles notat','note-indicator'));
    const label=el('label','Status');const select=el('select');select.dataset.caseId=c.id;select.setAttribute('aria-label','Status for '+c.name);
    for(const [v,t] of columns){const o=el('option',t);o.value=v;select.append(o);}select.value=status;select.disabled=!ready||pending.has(c.id);
    select.onchange=()=>move(c.id,select.value);label.append(select);card.append(label);
@@ -35,6 +38,7 @@ function render(){
 function showDetail(c){
  const d=$('detailContent');d.replaceChildren(el('span',c.grade+' · '+c.source,'grade'),el('h2',c.name),el('p',c.year==='2026'?'2026 · Fra årets syretestrapporter':'Tidligere · Fra vurderingsdokumentet'));
  for(const [label,text] of [['Problem',c.problem],['Løsning',c.solution],['Vurdering',c.assessment]])d.append(el('h3',label),el('p',text));
+ buildNoteEditor(c,d);
  if(c.reports?.length)d.append(el('h3','Årets rapporter'),el('p',c.reports.join(' · ')));
  if(c.url){
   const preview=el('button','Forhåndsvis originaloppføringen');
@@ -50,6 +54,47 @@ function showDetail(c){
  }
  $('detail').showModal();
 }
+function buildNoteEditor(c,container){
+ const current=states.get(c.id),draft=noteDrafts.get(c.id);
+ const section=el('section',null,'note-editor');
+ const label=el('label','Felles notat');const input=el('textarea');
+ input.id='caseNotes';input.maxLength=5000;input.rows=5;input.placeholder='Skriv vurderinger, spørsmål eller neste steg …';
+ input.value=draft?draft.text:(current?.notes||'');label.htmlFor=input.id;label.append(input);
+ const hint=el('p','Lagres for alle som bruker tavlen. Maks 5000 tegn.','note-hint');
+ const message=el('p',null,'note-message');message.setAttribute('role','status');
+ const save=el('button','Lagre notat');save.type='button';
+ const conflict=el('div',null,'note-conflict');conflict.hidden=true;
+ const remote=el('pre');const reload=el('button','Erstatt utkastet med felles notat');reload.type='button';
+ conflict.append(el('p','Felles notat er endret. Sammenlign med teksten din før du fortsetter:'),remote,reload);
+ section.append(label,hint,save,message,conflict);container.append(section);
+ noteEditor={id:c.id,input,message,save,conflict,remote,saving:false,revision:draft?draft.revision:(current?.note_revision||0)};
+ input.oninput=()=>{noteDrafts.set(c.id,{text:input.value,revision:noteEditor.revision});message.textContent='Ulagrede endringer';syncNoteEditor();};
+ save.onclick=()=>saveNote(noteEditor);
+ reload.onclick=()=>{const state=states.get(c.id);if(!state)return;noteDrafts.delete(c.id);input.value=state.notes||'';noteEditor.revision=state.note_revision||0;message.textContent='Felles notat hentet';syncNoteEditor();};
+ syncNoteEditor();
+}
+function syncNoteEditor(){
+ const editor=noteEditor;if(!editor)return;
+ const current=states.get(editor.id);if(!current)return;
+ const draft=noteDrafts.get(editor.id);
+ if(!draft&&!editor.saving){editor.input.value=current.notes||'';editor.revision=current.note_revision||0;}
+ const conflict=!!draft&&editor.revision!==(current.note_revision||0);
+ editor.conflict.hidden=!conflict;editor.remote.textContent=current.notes||'(Tomt notat)';
+ editor.input.disabled=editor.saving||!ready;
+ editor.save.disabled=editor.saving||!ready||!draft||conflict;
+ if(conflict)editor.message.textContent='Endret av en annen bruker. Din tekst er beholdt.';
+}
+async function saveNote(editor){
+ if(editor.saving||!noteDrafts.has(editor.id))return;
+ editor.saving=true;pending.add(editor.id);epoch++;syncNoteEditor();editor.message.textContent='Lagrer …';
+ try{
+  const res=await fetch(API,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:editor.id,notes:editor.input.value,note_revision:editor.revision}),signal:AbortSignal.timeout(10000)});
+  const data=await res.json();if(data.card)states.set(editor.id,data.card);
+  if(!res.ok)throw Error(data.error||'Kunne ikke lagre notatet. Prøv igjen.');
+  noteDrafts.delete(editor.id);editor.revision=data.card.note_revision;editor.message.textContent='Notatet er lagret for alle';
+ }catch(e){editor.message.textContent=e.name==='TimeoutError'?'Kunne ikke bekrefte lagring. Teksten din er beholdt.':e.message;}
+ finally{editor.saving=false;pending.delete(editor.id);epoch++;lastSignature='';syncNoteEditor();await poll();}
+}
 async function poll(){
  if(polling||pending.size)return;polling=true;const startEpoch=epoch;
  try{
@@ -59,6 +104,7 @@ async function poll(){
   const signature=JSON.stringify(data.cards);
   states=new Map(data.cards.map(c=>[c.case_id,c]));ready=true;
   if(signature!==lastSignature){lastSignature=signature;render();}
+  syncNoteEditor();
   syncMessage('● Felles tavle · Synkronisert '+new Date().toLocaleTimeString('nb-NO'));
  }catch{syncMessage('Frakoblet · Prøver igjen automatisk',true);}finally{polling=false;}
 }
