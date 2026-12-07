@@ -57,7 +57,7 @@ async function fetchWithTimeout(url) {
 }
 function closeDetail() {
   const dialog = $('detail');
-  if (typeof dialog.close === 'function') closeDetail();else dialog.removeAttribute('open');
+  if (typeof dialog.close === 'function') dialog.close();else dialog.removeAttribute('open');
   const backdrop = $('legacyBackdrop');
   if (backdrop) backdrop.remove();
 }
