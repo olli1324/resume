@@ -10,7 +10,8 @@
     "grade": "B",
     "reports": [
       "Syretest 6 · gruppe 2"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-323022",
@@ -23,7 +24,8 @@
     "grade": "B",
     "reports": [
       "Syretest 6 · gruppe 5"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322911",
@@ -33,7 +35,8 @@
     "solution": "Rapporten gikk bort fra egen oppskytingsplattform og undersøkte en underleverandørrolle i den sivile romfartsverdikjeden.",
     "assessment": "C · Rapporten fant ikke bevist betalingsvilje. Kapital, kvalifisering og kundetilgang gjør den opprinnelige retningen svak for rask førstebetaling. Ikke verifisert som ThrustIssues.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-322320",
@@ -46,7 +49,8 @@
     "grade": "B",
     "reports": [
       "Syretest 3 · gruppe 2"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322099",
@@ -59,7 +63,8 @@
     "grade": "B",
     "reports": [
       "Syretest 2 · gruppe 6"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-315969",
@@ -69,7 +74,8 @@
     "solution": "Romplassert radar og analyse for mer presise varsler.",
     "assessment": "C · Kontaktloggen peker på gratis basistjenester og varierende betalingsvilje. Deteksjonspåstandene er ikke dokumentert med systemtest. Svært kapitalkrevende første produkt.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-315822",
@@ -79,7 +85,8 @@
     "solution": "Begrenset telefon med enkelt operativsystem og mulig abonnement.",
     "assessment": "C · Rapporten har foreldreintervjuer og spørreundersøkelse, men pris og produksjonskostnad er uavklart. Distribusjon gir mer differensiering enn en ny telefon.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-307615",
@@ -89,7 +96,8 @@
     "solution": "Optikk for mer målrettet belysning eller måling; rapporten vurderte flere bruksområder.",
     "assessment": "C · 2024-screeningen beskrev teknologien som for umoden for et bredt tech push. Det konkrete industrielle innrettingssporet i 2026-rapporten er mer testbart.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-307187",
@@ -99,7 +107,8 @@
     "solution": "Tosidig markedsplass for droneoppdrag og operatører.",
     "assessment": "C · Loggen viser også kjøpere som bruker interne piloter. Markedsplasslikviditet og kvalitetssikring er større barrierer enn teknologien; lite hardware.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-303897",
@@ -109,7 +118,8 @@
     "solution": "Droneshow som bestillbar tjeneste.",
     "assessment": "C · Rapporten sier eksplisitt at betalingsvilje ikke var undersøkt. Eventdrift og kapasitetsutnyttelse er mer sentralt enn produktutvikling.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-299918",
@@ -119,7 +129,8 @@
     "solution": "Standardisert datainnsamling og bildeanalyse som prioriterer tiltak.",
     "assessment": "A · Test med eksisterende drone og én skogeier. Bruk feltregistrering og faktisk spart befaring som mål; ikke anta at bedre bilder gir et budsjett.",
     "source": "Rapport/vedlegg",
-    "grade": "A"
+    "grade": "A",
+    "year": "earlier"
   },
   {
     "id": "induct-299916",
@@ -129,7 +140,8 @@
     "solution": "Analog mikroinngravering på titan.",
     "assessment": "B · IKA Kongsberg var positiv til pilot, og en avtale ble sendt. Det er ikke bevis for kjøp. Krever material-/arkivkompetanse, produksjonspris og aksept i arkivprosessen.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-299913",
@@ -139,7 +151,8 @@
     "solution": "Batteripass og kombinasjon av historikk og tilstandsmåling for gjenbruk.",
     "assessment": "B · Interessant hvis en kjøper vil betale for en bedre beslutning på ett konkret batteriparti. Få historikk og referansetest; ikke start med et universelt batteripass.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-299733",
@@ -149,7 +162,8 @@
     "solution": "Undervannsrobot for inspeksjon og mekanisert bøting.",
     "assessment": "A · Loggen beskriver rutinemessig inspeksjon og faktiske hull hos oppdrettere. Første test bør være én type reparasjon med eksisterende ROV, ikke full autonomi. Avklar om servicebedrift eller oppdretter betaler.",
     "source": "Rapport/vedlegg",
-    "grade": "A"
+    "grade": "A",
+    "year": "earlier"
   },
   {
     "id": "induct-294200",
@@ -159,7 +173,8 @@
     "solution": "Innsiktsplattform for forbruk og mulig verdi av V2G, undersøkt med Volue som idéhaver.",
     "assessment": "B · Forbrukerinnsikt alene gir svak moat. Knytt styring til én kompatibel installasjon med målt besparelse og en avklart kanal før dere bygger hardware.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-292127",
@@ -169,7 +184,8 @@
     "solution": "Mindre sporingsenhet for sau, med posisjonsvisning.",
     "assessment": "B · Syretesten fant eksisterende norske alternativer og støttefølsom betalingsvilje. En hel beitesesong og reell enhetsøkonomi gir bedre svar enn spørreundersøkelse.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-282241",
@@ -179,7 +195,8 @@
     "solution": "Veggmontert e-papirpanel for varsler, kalender og smarthusstyring.",
     "assessment": "C · Rapportens pris/produksjonsgap er ca. 150 %. Noen entusiaster vil betale mer, men det validerer ikke bred distribusjon.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-282844",
@@ -189,7 +206,8 @@
     "solution": "Dronestøttet inspeksjon og klassifisering av avvik.",
     "assessment": "B · Interessant historisk kjøperproblem, men caset pakker flere oppgaver og avhengigheter sammen. Test én godkjent inspeksjonsoppgave isolert, og få driftsleder til å regne på faktisk sparte runder.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-282484",
@@ -199,7 +217,8 @@
     "solution": "Bærbare sensorer som omsetter muskelaktivitet til tale eller tekst.",
     "assessment": "C · Teamet avkreftet bl.a. taleprogrammering og fant gode støy-/dikteringssubstitutter. Medisinsk spor har et tydeligere behov, men vesentlig høyere krav og validering.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-276993",
@@ -209,7 +228,8 @@
     "solution": "Mindre autonome maskiner eller ettermontert automasjon, vurdert for utleie.",
     "assessment": "B · Syretesten fant eksisterende autopilot, IP-risiko og sprikende prisanslag. Mål ett anleggs faktiske tidsbesparelse og avklar IP før eventuell bygging.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-276985",
@@ -219,7 +239,8 @@
     "solution": "Dynamisk tangentoppsett med visuell tilbakemelding og bytte av tonesystem.",
     "assessment": "C · Rapporten vurderte lavt til middels potensial og en nisjekjøper. Lisensiering eller modul er mer realistisk enn ny serieprodusert hardware.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-275860",
@@ -229,7 +250,8 @@
     "solution": "Integrert sporings- og varslingsenhet med elektronisk låskomponent.",
     "assessment": "C · Rapporten viser at nytten må ses mot pris. Uten en klar kanal til flåteeier eller forsikring blir dette forbrukerhardware med liten teknisk fordel.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-276322",
@@ -239,7 +261,8 @@
     "solution": "Dronebasert støtte til fuglehåndtering ved sivile flyplasser.",
     "assessment": "B · Excel-loggen bekrefter at behovet varierer mye. En stor flyplass beskrev samtidig dronebruk som dårlig egnet ved tett flytrafikk; andre viste interesse. Forskjellen mellom behov og operativ tillatelse avgjør.",
     "source": "Rapport + separat kontaktlogg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-275861",
@@ -249,7 +272,8 @@
     "solution": "Lokal temperaturvarsler som tillegg til ordinær alarm.",
     "assessment": "C · Teamet fant nesten samme produkt og vurderte betalingsviljen og forsvarbarheten som for svak. Ikke kopier forbrukerproduktet.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-264860",
@@ -259,7 +283,8 @@
     "solution": "Distribuerte støvsensorer.",
     "assessment": "B · Kun Induct-oversikten. Vurder entusiasme separat fra betalingsvilje; krev en avgrenset HMS-beslutning og sammenligning mot referanseinstrument.",
     "source": "Induct-oversikt",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-263121",
@@ -269,7 +294,8 @@
     "solution": "Bærbar 3D-bevegelsesmåling med lyd som sanntidsfeedback.",
     "assessment": "B · Roing ga mest interesse; andre kontakter mente løpende lyd kunne distrahere. En pilot bør måle faktisk teknikkgevinst mot video.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-217359",
@@ -279,7 +305,8 @@
     "solution": "Tilpasset MovieMask for FPV med tilgjengelig brukerutstyr.",
     "assessment": "C · Det fantes en konkret produktpartner, men bruken ligger tett på etablerte løsninger. Liten ny teknisk moat.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-220621",
@@ -289,7 +316,8 @@
     "solution": "Robotisert grønnsaksproduksjon, med hydroponikk og vertikal dyrking i konseptet.",
     "assessment": "A · Gartnerier viste mest interesse for å automatisere manuelle steg. Excel-vedlegget er konkurrent-/partnerkart, ikke inngåtte avtaler. Velg én oppgave; hele fabrikken er et dyrt FoU-løp.",
     "source": "Rapport + Excel-konkurrentkart",
-    "grade": "A"
+    "grade": "A",
+    "year": "earlier"
   },
   {
     "id": "induct-217227",
@@ -299,7 +327,8 @@
     "solution": "Elektrisk hale som reagerer på brukerens bevegelse.",
     "assessment": "C · Kontakter i cosplay og scenekunst viste interesse, men smalt og prosjektpreget marked. Lite teamfit som skalerbar satsing.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-182478",
@@ -309,7 +338,8 @@
     "solution": "For 3D Audio ukjent. Vedlagte PingMe beskriver en akustisk identitetsbrikke og sonarprogramvare.",
     "assessment": "? · Vedlegg og oppføring matcher ikke. Ikke bruk PingMe-funn som dokumentasjon for 3D Audio.",
     "source": "Vedlegg om annet case",
-    "grade": "?"
+    "grade": "?",
+    "year": "earlier"
   },
   {
     "id": "induct-182473",
@@ -319,7 +349,8 @@
     "solution": "Sengesensor og smart vekking som samordner lys, lyd og smarthus.",
     "assessment": "C · Vedlegget beskriver prototypestart og planlagt fokusgruppe, ikke dokumenterte kjøpssignaler. Mange komponenter for en svak betalingshypotese.",
     "source": "Presentasjon / one-pager",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-182465",
@@ -329,7 +360,8 @@
     "solution": "Bevegelsesstyrt hanske som alternativt grensesnitt for sivile droner.",
     "assessment": "C · Idéskisse, ikke dokumentert reduksjon i opplæringstid eller feil. Nye grensesnitt må gi klar nytte mot eksisterende kontroller.",
     "source": "Idédokument",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-175601",
@@ -339,7 +371,8 @@
     "solution": "Aktiv støydemping tilpasset hjelm.",
     "assessment": "B · One-pager oppgir forsknings-/innovasjonsstøtte, ikke kjøpsforpliktelser. Krever målt sikker ytelse og en hjelmprodusent. Tematisk samme spor som eldre ANC-hjelmoppføring.",
     "source": "Idénotat / one-pager",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-172948",
@@ -349,7 +382,8 @@
     "solution": "Autonom snøfreser for innkjørsler.",
     "assessment": "C · Fagintervjuene pekte på sensor-, vinter- og produktsikkerhetsrisiko; sesong og pris forverrer økonomien. Mål heller én lukket, repetitiv B2B-vinteroppgave.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-172539",
@@ -359,7 +393,8 @@
     "solution": "RFID-merking som lar en skanner lese hele handlekurven.",
     "assessment": "C · Dagligvarekontaktene vurderte varemerking som for dyr; selvskanning er enklere. Kan passe bedre på høyverdige, gjenbrukbare enheter enn på hver dagligvare.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-172535",
@@ -369,7 +404,8 @@
     "solution": "Fjernavlest vannmåler med rapportering og forbruksinnsikt.",
     "assessment": "B · Kontaktlogg med kommune, salgsingeniør og bruker. Rapporten identifiserte allerede smarte målere; mer interessant å løse en konkret integrasjons-/lekkasjearbeidsflyt enn å bygge måleren selv.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-163609",
@@ -379,7 +415,8 @@
     "solution": "Mobil prøvetaking og rapportering av vannkvalitet fra vassdrag.",
     "assessment": "B · Én idéside, ingen dokumentert pilot. Mest testbart som prøvelogistikk med en vannaktør og ekstern laboratorieanalyse.",
     "source": "Idénotat / one-pager",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-149601",
@@ -389,7 +426,8 @@
     "solution": "Reaktor for produksjon av syntetisk diamant.",
     "assessment": "C · Kun oversikten. Krever materialkompetanse, investering og kvalifiseringsløp; svak match for rask pilot.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-149568",
@@ -399,7 +437,8 @@
     "solution": "Inspeksjonsrobot med flere sensorer til fjernobservasjon i turbinens maskinhus.",
     "assessment": "B · Kun oversikten. God kyb-match, men verifiser OEM-tilgang og om det er den fysiske inspeksjonen eller databehandlingen kunden vil betale for.",
     "source": "Induct-oversikt",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-156725",
@@ -409,7 +448,8 @@
     "solution": "Generere tekst fra sports-, vær- eller økonomidata.",
     "assessment": "C · Rapporten viser at Induct-kategorien er misvisende: dette var primært software, ikke fysisk robotikk. Passer dårlig med deres hardwarekriterium.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-156723",
@@ -419,7 +459,8 @@
     "solution": "Ikke fastslått; oppføringen henviste til et tidlig IP-/presentasjonsspor.",
     "assessment": "? · Ikke nok underlag for å rangere. Ikke gjenbruk upubliserte IP-detaljer.",
     "source": "Induct-oversikt",
-    "grade": "?"
+    "grade": "?",
+    "year": "earlier"
   },
   {
     "id": "induct-154809",
@@ -429,7 +470,8 @@
     "solution": "Robot for rydding og håndtering av is på korte strekninger.",
     "assessment": "C · OCR-lest one-pager på konseptstadiet; ingen pilot. Ansvar og vinterrobusthet er en dårlig kombinasjon med begrenset lavprisbudsjett.",
     "source": "Idénotat / one-pager",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-154806",
@@ -439,7 +481,8 @@
     "solution": "Ny fly-/kabinutforming med bedre plass og lufttilrettelegging.",
     "assessment": "C · OCR-lest one-pager, konseptstadium. Et mindre retrofit som testes med et flyselskap er mer realistisk enn et nytt fly.",
     "source": "Idénotat / one-pager",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-154170",
@@ -449,7 +492,8 @@
     "solution": "Ny leverandør-/finansieringsmodell basert på AMS-data.",
     "assessment": "C · Kun oversikten. Teknologien er tilgjengelig; den gamle modellen må vurderes på nytt mot dagens tariffer, kanaler og kundesignal.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-144749",
@@ -459,7 +503,8 @@
     "solution": "Høyoppløselig 3D-kamera for plukk, måling og inspeksjon.",
     "assessment": "B · Vedlegget oppgir fungerende prototype og markedsvalideringsprosjekt, ikke kundesalg. Velg lønnsom målejobb fremfor egen generisk skanner.",
     "source": "Presentasjon / one-pager",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-144967",
@@ -469,7 +514,8 @@
     "solution": "Aktiv støydemping integrert i motorsykkelhjelm.",
     "assessment": "B · One-pager oppgir mulighetsstudie og tidlig støtte; full systemytelse var uavklart. Ikke tell som uavhengig støtte i tillegg til DAAL.",
     "source": "Presentasjon / one-pager",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-148165",
@@ -479,7 +525,8 @@
     "solution": "Kameraidé for gruppesituasjoner; detaljene i gammel .ppt ble ikke verifisert.",
     "assessment": "? · Kun oversiktsteksten er brukbar. Lite å bygge et nytt B2B-spor på.",
     "source": "Oversikt; eldre PPT ikke lesbar",
-    "grade": "?"
+    "grade": "?",
+    "year": "earlier"
   },
   {
     "id": "induct-144734",
@@ -489,7 +536,8 @@
     "solution": "Verktøybærende robotplattform for overflater på sirkulære strukturer.",
     "assessment": "B · Kun oversikten. Test én sivil overflateoppgave med reell tilgang; generell vindmøllerobot er for bred.",
     "source": "Induct-oversikt",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-145759",
@@ -499,7 +547,8 @@
     "solution": "Vannsensor med fjernvarsling.",
     "assessment": "C · Rapporten fant interesse i undersøkelsen, men spurte ikke hva kundene ville betale. Test salgskanal før ny hardware; enkel nytte, svak moat.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-147204",
@@ -509,7 +558,8 @@
     "solution": "Hybrid droneplattform.",
     "assessment": "C · Kun oversikten; prototypefinansiering var ikke på plass i oppføringen. Ingen identifisert første betalende jobb.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-146141",
@@ -519,7 +569,8 @@
     "solution": "Stor skjerm med bilder og enkel smarthusstyring.",
     "assessment": "C · Kun oversikten. Små funksjonsfordeler mot vanlig nettbrett/skjerm begrunner ikke ny hardware.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-145763",
@@ -529,7 +580,8 @@
     "solution": "Sivil søkeredningsdrone som tillegg til eksisterende utstyr.",
     "assessment": "C · Rapporten avslo lønnsomhet i forbrukernisjen og pekte på organisert redning. Bare relevant med operativ partner, krav og dokumentert gevinst.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-145744",
@@ -539,7 +591,8 @@
     "solution": "Nødbrikke i vest og separat retningssøker.",
     "assessment": "C · Rapporten anbefalte å stoppe i daværende form; flere profesjonelle segmenter viste ikke interesse, og eksisterende substitutter var gode.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-145726",
@@ -549,7 +602,8 @@
     "solution": "Felles styringsflate for smartenheter.",
     "assessment": "C · Kun oversikten. Interoperabilitet er reelt, men caset har ingen avgrenset kjøper eller spisset fysisk problem.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-144812",
@@ -559,7 +613,8 @@
     "solution": "Stavsensorer som måler kraft og bevegelse og gir teknikkfeedback.",
     "assessment": "B · Excel-loggen viser både tydelig entusiasme og direkte «ville ikke kjøpt». Test nytte og betalingsvilje hos ett lag eller en produsent, og pass på at sensoren ikke svekker staven.",
     "source": "Rapport + separat kontaktlogg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-144855",
@@ -569,7 +624,8 @@
     "solution": "Stemmestyrt kalkulator.",
     "assessment": "C · Kun oversikten. Kan demonstreres raskt, men har trivielle substitutter og mangler troverdig moat.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-144865",
@@ -579,7 +635,8 @@
     "solution": "Estetisk vekstlyslist til innendørs planter.",
     "assessment": "C · Gruppen anbefalte å ikke gå videre på grunn av lav innovasjon og konkurranse. Det er en forbrukergadget, ikke deres deeptech-match.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-144737",
@@ -589,7 +646,8 @@
     "solution": "En mer flyttbar kombinert sikkerhets- og inneklimasensor.",
     "assessment": "C · Kun oversikten. Sertifiseringsrisiko og etablerte kategorier; for bredt og lite differensiert.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-70715",
@@ -599,7 +657,8 @@
     "solution": "Bærbar bevegelsessensor med varsling.",
     "assessment": "C · Kun oversikten. Krever streng dokumentasjon av feilvarsler og sikkerhet; ingen dokumentert kunde- eller kanalfordel.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-109268",
@@ -609,7 +668,8 @@
     "solution": "Sammenlignende tilstandsovervåking med målinger og varsler til drift.",
     "assessment": "B · Vedlegget oppgir at temperatur alene var en usikker feilindikator på grunn av miljøet. Kjøperproblem interessant, men bruk verifisert feilfasit før beslutningsstøtte.",
     "source": "Presentasjon / one-pager",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-108938",
@@ -619,7 +679,8 @@
     "solution": "Liten batteridrevet elektrisk grill.",
     "assessment": "C · Excel-loggen viste prispress og butikkinteresse bare ved langt lavere pris; batterikostnaden var en motindikasjon. Ikke et sterkt hardware/software-case.",
     "source": "Rapport + separat kontaktlogg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-108791",
@@ -629,7 +690,8 @@
     "solution": "Sete-/tilstedeværelsessensor med automatisk varsling.",
     "assessment": "C · Idédokument uten kundetest. Sterkt sikkerhetsbehov, men sterkere grunn til samarbeid med bil-/seteprodusenter enn til rask ettermontert oppstart.",
     "source": "Idédokument",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-88310",
@@ -639,7 +701,8 @@
     "solution": "En rimelig håndholdt 3D-skanner.",
     "assessment": "B · Kun oversikten. Bruk dette som domenepeker: en målbar inspeksjonsjobb er mer differensierbar enn enda en allmenn skanner.",
     "source": "Induct-oversikt",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-85175",
@@ -649,7 +712,8 @@
     "solution": "Penn med bevegelsessensorer og direkte overføring til mobil.",
     "assessment": "C · Rapporten identifiserte flere konkurrenter og ikke-kritisk behov. Bedre med én profesjonell dokumentasjonsflyt enn generell penn.",
     "source": "Rapport/vedlegg",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-84784",
@@ -659,7 +723,8 @@
     "solution": "Analog penn med digitalt minne.",
     "assessment": "C · Kun oversikten. Overlapper smartpenncaset; ikke tell som selvstendig kundebevis.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-65680",
@@ -669,7 +734,8 @@
     "solution": "Kroppsbåret grensesnitt for håndfri kommunikasjon.",
     "assessment": "C · Kun oversikten. Et bredt forbrukerproblem uten dokumentert differensiering mot eksisterende håndfrie løsninger.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-70536",
@@ -679,7 +745,8 @@
     "solution": "Alternativt tilkoblingskonsept for kjøkkenapparater.",
     "assessment": "C · Kun oversikten. Krever produkt-/installasjonskanal; ingen overbevisende softwarefordel.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-70542",
@@ -689,7 +756,8 @@
     "solution": "Datastøtte og driftsanalyse for drivstoffbruk.",
     "assessment": "B · Kun oversikten. Ikke nok til å vite hvilken beslutning og kjøper. Relevant hvis én operatør vil gi data og en målbar beslutning kan forbedres.",
     "source": "Induct-oversikt",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-66028",
@@ -699,7 +767,8 @@
     "solution": "Sivil drone for ekstra observasjon og oversikt.",
     "assessment": "C · Kun oversikten. Sterkt samfunnsbehov, men ikke en definert salgbar oppgave; unngå å bygge egen droneplattform først.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-66566",
@@ -709,7 +778,8 @@
     "solution": "Smakstilpasning for kabinforhold.",
     "assessment": "C · Kun oversikten. Mulig leverandørprodukt, men ingen substansiell hardware/software-kobling.",
     "source": "Induct-oversikt",
-    "grade": "C"
+    "grade": "C",
+    "year": "earlier"
   },
   {
     "id": "induct-322107",
@@ -723,7 +793,8 @@
     "reports": [
       "Syretest 2 · gruppe 3 · første versjon",
       "Syretest 2 · gruppe 3 · oppdatert versjon"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322304",
@@ -736,7 +807,8 @@
     "grade": "A",
     "reports": [
       "Syretest 3 · gruppe 1"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-307641",
@@ -750,7 +822,8 @@
     "reports": [
       "Syretest 4 (CERN) · gruppe 8"
     ],
-    "sourceNote": "Vurderingen gjelder eldre Induct-underlag. ZIP inneholder også AstroMesh-studien fra 2026; samme teknologiretning er samlet på ett kort."
+    "sourceNote": "Vurderingen gjelder eldre Induct-underlag. ZIP inneholder også AstroMesh-studien fra 2026; samme teknologiretning er samlet på ett kort.",
+    "year": "2026"
   },
   {
     "id": "induct-322869",
@@ -763,7 +836,8 @@
     "grade": "A",
     "reports": [
       "Syretest 5 · gruppe 8"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322129",
@@ -776,7 +850,8 @@
     "grade": "B",
     "reports": [
       "Syretest 2 · gruppe 2"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322541",
@@ -789,7 +864,8 @@
     "grade": "A",
     "reports": [
       "Syretest 4 (CERN) · gruppe 1"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322867",
@@ -802,7 +878,8 @@
     "grade": "A",
     "reports": [
       "Syretest 4 (CERN) · gruppe 3"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322546",
@@ -815,7 +892,8 @@
     "grade": "B",
     "reports": [
       "Syretest 4 (CERN) · gruppe 2"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322197",
@@ -828,7 +906,8 @@
     "grade": "A",
     "reports": [
       "Syretest 2 · gruppe 5"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-322888",
@@ -841,7 +920,8 @@
     "grade": "C",
     "reports": [
       "Syretest 5 · gruppe 7"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "induct-316105",
@@ -851,7 +931,8 @@
     "solution": "Nedsenkbar instrumentert boremodul; idé om å supplere fysisk prøve med digitale målinger.",
     "assessment": "B · Egen PDF-logg beskriver reell tidsbruk, men også at flere trenger fysisk prøve og ikke bytter uten feltbevis. Avgrens til én måling som kompletterer boring, ikke erstatning av hele riggen.",
     "source": "Rapport + separat kontaktlogg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-316114",
@@ -861,7 +942,8 @@
     "solution": "Sensorer på nota som varsler om avvik i mekaniske mønstre.",
     "assessment": "B · Tidlig rapport bygger på en ekstern, patentert idé. Mål deteksjon og feilalarmer på én merd før dere antar spart inspeksjon eller investerer i IP.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "induct-315961",
@@ -871,7 +953,8 @@
     "solution": "Lysindikatorer ved vindu, synkronisert med relevante navigasjonsdata.",
     "assessment": "B · Rapporten beskriver tidlig prototypetest, ikke dokumentert reduksjon i hendelser eller kjøp. Relevant HMI-arbeid; test mot moderne brogrensesnitt med en integrator.",
     "source": "Rapport/vedlegg",
-    "grade": "B"
+    "grade": "B",
+    "year": "earlier"
   },
   {
     "id": "year2026-kivo",
@@ -884,7 +967,8 @@
     "grade": "?",
     "reports": [
       "Minisyretest · gruppe 1"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-byggdokumentasjon",
@@ -897,7 +981,8 @@
     "grade": "?",
     "reports": [
       "Minisyretest · gruppe 3"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-logicar-latsabben",
@@ -912,7 +997,8 @@
       "Minisyretest · gruppe 4",
       "Syretest 5 · gruppe 5"
     ],
-    "sourceNote": "Logicar fra minisyretesten og Latsabben fra syretest 5 er samlet: Latsabben-rapporten beskriver eksplisitt videreføring av Rebus/takstløsningen."
+    "sourceNote": "Logicar fra minisyretesten og Latsabben fra syretest 5 er samlet: Latsabben-rapporten beskriver eksplisitt videreføring av Rebus/takstløsningen.",
+    "year": "2026"
   },
   {
     "id": "year2026-motstrom",
@@ -925,7 +1011,8 @@
     "grade": "?",
     "reports": [
       "Minisyretest · gruppe 5"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-forskningsrekruttering",
@@ -938,7 +1025,8 @@
     "grade": "?",
     "reports": [
       "Minisyretest · gruppe 6"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-studentintegrasjon",
@@ -951,7 +1039,8 @@
     "grade": "?",
     "reports": [
       "Minisyretest · gruppe 7"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-beskyttelsespose",
@@ -964,7 +1053,8 @@
     "grade": "?",
     "reports": [
       "Minisyretest · gruppe 8"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-lokal-kommunikasjon",
@@ -977,7 +1067,8 @@
     "grade": "?",
     "reports": [
       "Minisyretest · gruppe 9"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-skvis",
@@ -990,7 +1081,8 @@
     "grade": "?",
     "reports": [
       "Minisyretest · gruppe 2"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-luftambulansejournal",
@@ -1003,7 +1095,8 @@
     "grade": "?",
     "reports": [
       "Syretest 1 · gruppe 1"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-sally",
@@ -1016,7 +1109,8 @@
     "grade": "?",
     "reports": [
       "Syretest 1 · gruppe 2"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-freeher",
@@ -1029,7 +1123,8 @@
     "grade": "?",
     "reports": [
       "Syretest 1 · gruppe 3"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-clean-the-cup",
@@ -1042,7 +1137,8 @@
     "grade": "?",
     "reports": [
       "Syretest 1 · gruppe 4"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-turgaiden",
@@ -1055,7 +1151,8 @@
     "grade": "?",
     "reports": [
       "Syretest 1 · gruppe 5"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-fitted",
@@ -1068,7 +1165,8 @@
     "grade": "?",
     "reports": [
       "Syretest 1 · gruppe 7"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-praksisprofil",
@@ -1081,7 +1179,8 @@
     "grade": "?",
     "reports": [
       "Syretest 1 · gruppe 8"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-greenlens",
@@ -1094,7 +1193,8 @@
     "grade": "?",
     "reports": [
       "Syretest 1 · gruppe 9"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-kalkylator",
@@ -1107,7 +1207,8 @@
     "grade": "?",
     "reports": [
       "Syretest 2 · gruppe 1"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-eierskifte",
@@ -1120,7 +1221,8 @@
     "grade": "?",
     "reports": [
       "Syretest 2 · gruppe 4"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-wrasse",
@@ -1133,7 +1235,8 @@
     "grade": "?",
     "reports": [
       "Syretest 2 · gruppe 7"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-ombruksmaterialer",
@@ -1146,7 +1249,8 @@
     "grade": "?",
     "reports": [
       "Syretest 2 · gruppe 8"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-econox",
@@ -1159,7 +1263,8 @@
     "grade": "?",
     "reports": [
       "Syretest 2 · gruppe 9"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-kveitekamera",
@@ -1172,7 +1277,8 @@
     "grade": "?",
     "reports": [
       "Syretest 3 · gruppe 3"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-anvinn",
@@ -1185,7 +1291,8 @@
     "grade": "?",
     "reports": [
       "Syretest 3 · gruppe 4"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-thrustissues",
@@ -1199,7 +1306,8 @@
     "reports": [
       "Syretest 3 · gruppe 5"
     ],
-    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med Astra uten dokumentasjon på at de er samme case."
+    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med Astra uten dokumentasjon på at de er samme case.",
+    "year": "2026"
   },
   {
     "id": "year2026-hydrosteel",
@@ -1212,7 +1320,8 @@
     "grade": "?",
     "reports": [
       "Syretest 3 · gruppe 6"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-heidrun",
@@ -1225,7 +1334,8 @@
     "grade": "?",
     "reports": [
       "Syretest 3 · gruppe 7"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-digimine",
@@ -1239,7 +1349,8 @@
     "reports": [
       "Syretest 3 · gruppe 8"
     ],
-    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med Pitfall uten dokumentasjon på at de er samme case."
+    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med Pitfall uten dokumentasjon på at de er samme case.",
+    "year": "2026"
   },
   {
     "id": "year2026-remote-sensing-oscilloscope",
@@ -1252,7 +1363,8 @@
     "grade": "?",
     "reports": [
       "Syretest 4 (CERN) · gruppe 4"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-heliosense",
@@ -1265,7 +1377,8 @@
     "grade": "?",
     "reports": [
       "Syretest 4 (CERN) · gruppe 5"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-ramanlaser",
@@ -1278,7 +1391,8 @@
     "grade": "?",
     "reports": [
       "Syretest 4 (CERN) · gruppe 6"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-i2pacl",
@@ -1291,7 +1405,8 @@
     "grade": "?",
     "reports": [
       "Syretest 4 (CERN) · gruppe 7"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-playfinity",
@@ -1304,7 +1419,8 @@
     "grade": "?",
     "reports": [
       "Syretest 5 · gruppe 2"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-kalli",
@@ -1317,7 +1433,8 @@
     "grade": "?",
     "reports": [
       "Syretest 5 · gruppe 4"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-etter5",
@@ -1330,7 +1447,8 @@
     "grade": "?",
     "reports": [
       "Syretest 5 · gruppe 1"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-edaptic",
@@ -1343,7 +1461,8 @@
     "grade": "?",
     "reports": [
       "Syretest 5 · gruppe 3"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-kiyo",
@@ -1357,7 +1476,8 @@
     "reports": [
       "Syretest 5 · gruppe 6"
     ],
-    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med AMbridge uten dokumentasjon på at de er samme case."
+    "sourceNote": "Egen rapport funnet i ZIP. Ikke slått sammen med AMbridge uten dokumentasjon på at de er samme case.",
+    "year": "2026"
   },
   {
     "id": "year2026-forretningsforsel",
@@ -1370,7 +1490,8 @@
     "grade": "?",
     "reports": [
       "Syretest 6 · gruppe 1"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-ammeboksen",
@@ -1383,7 +1504,8 @@
     "grade": "?",
     "reports": [
       "Syretest 6 · gruppe 3"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-foni",
@@ -1396,7 +1518,8 @@
     "grade": "?",
     "reports": [
       "Syretest 6 · gruppe 6"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-kamskjellrov",
@@ -1409,7 +1532,8 @@
     "grade": "?",
     "reports": [
       "Syretest 6 · gruppe 7"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-blikk",
@@ -1422,7 +1546,8 @@
     "grade": "?",
     "reports": [
       "Syretest 6 · gruppe 8"
-    ]
+    ],
+    "year": "2026"
   },
   {
     "id": "year2026-silent-speech",
@@ -1435,6 +1560,7 @@
     "grade": "?",
     "reports": [
       "Syretest 6 · gruppe 9"
-    ]
+    ],
+    "year": "2026"
   }
 ]

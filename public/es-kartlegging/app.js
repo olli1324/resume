@@ -6,9 +6,10 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 function syncMessage(text,error=false){$('sync').textContent=text;$('sync').dataset.error=error;}
 function render(){
- const q=$('search').value.trim().toLocaleLowerCase('nb');const grade=$('grade').value;
- const visible=cases.filter(c=>(!grade||c.grade===grade)&&(!q||[c.name,c.problem,c.solution,c.assessment].join(' ').toLocaleLowerCase('nb').includes(q)));
- $('total').textContent=cases.length;
+ const q=$('search').value.trim().toLocaleLowerCase('nb');const grade=$('grade').value;const year=$('year').value;
+ const visible=cases.filter(c=>(!year||c.year===year)&&(!grade||c.grade===grade)&&(!q||[c.name,c.problem,c.solution,c.assessment].join(' ').toLocaleLowerCase('nb').includes(q)));
+ $('total').textContent=visible.length;
+ $('caseCountLabel').textContent='av '+cases.length+' caser';
  const focus=document.activeElement?.dataset?.caseId;
  $('board').replaceChildren();
  for(const [status,title] of columns){
@@ -18,7 +19,7 @@ function render(){
   const container=el('div',null,'cards');
   for(const c of cards){
    const card=el('article',null,'card');card.dataset.id=c.id;card.draggable=ready&&!pending.has(c.id);card.setAttribute('aria-busy',pending.has(c.id));
-   const badge=el('span',c.grade+' · '+(c.grade==='A'?'Prioriter':c.grade==='B'?'Avklar barriere':c.grade==='C'?'Lavere prioritet':'Uavklart'),'grade');badge.dataset.grade=c.grade;card.append(badge);
+   const badge=el('span',c.grade+' · '+(c.grade==='A'?'Prioriter':c.grade==='B'?'Avklar barriere':c.grade==='C'?'Lavere prioritet':'Uavklart'),'grade');badge.dataset.grade=c.grade;card.append(badge,el('span',c.year==='2026'?'2026':'Tidligere','year-badge'));
    card.onclick=e=>{if(!e.target.closest('button,select,label,a'))showDetail(c);};
    const heading=el('h3');const open=el('button',c.name,'open');open.onclick=()=>showDetail(c);heading.append(open);card.append(heading,el('p',c.problem));
    const label=el('label','Status');const select=el('select');select.dataset.caseId=c.id;select.setAttribute('aria-label','Status for '+c.name);
@@ -32,7 +33,7 @@ function render(){
  if(focus){const s=[...document.querySelectorAll('select[data-case-id]')].find(s=>s.dataset.caseId===focus);s?.focus({preventScroll:true});}
 }
 function showDetail(c){
- const d=$('detailContent');d.replaceChildren(el('span',c.grade+' · '+c.source,'grade'),el('h2',c.name));
+ const d=$('detailContent');d.replaceChildren(el('span',c.grade+' · '+c.source,'grade'),el('h2',c.name),el('p',c.year==='2026'?'2026 · Fra årets syretestrapporter':'Tidligere · Fra vurderingsdokumentet'));
  for(const [label,text] of [['Problem',c.problem],['Løsning',c.solution],['Vurdering',c.assessment]])d.append(el('h3',label),el('p',text));
  if(c.reports?.length)d.append(el('h3','Årets rapporter'),el('p',c.reports.join(' · ')));
  if(c.url){
@@ -72,7 +73,7 @@ async function move(id,status){
  }catch(e){$('feedback').textContent=e.name==='TimeoutError'?'Ukjent lagringsresultat. Henter felles status på nytt.':e.message;syncMessage('Endringen må kontrolleres',true);}
  finally{pending.delete(id);epoch++;lastSignature='';render();await poll();}
 }
-$('search').oninput=render;$('grade').onchange=render;
+$('search').oninput=render;$('grade').onchange=render;$('year').onchange=render;
 for(const [id,list] of [['boardView',false],['listView',true]])$(id).onclick=()=>{$('board').classList.toggle('list',list);$('boardView').setAttribute('aria-pressed',!list);$('listView').setAttribute('aria-pressed',list);};
 $('closeDetail').onclick=()=>$('detail').close();
 (async()=>{
