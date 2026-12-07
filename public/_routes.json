@@ -11,7 +11,7 @@
     "/leseliste/*",
     "/kontaktlogg",
     "/kontaktlogg/*",
-    "/kartlegging-es/api"
+    "/es-kartlegging/api"
   ],
   "exclude": [],
   "routes": [

@@ -1,5 +1,5 @@
 'use strict';
-const API='/kartlegging-es/api';
+const API='/es-kartlegging/api';
 const columns=[['inbox','Idebank'],['discuss','Til diskusjon'],['validate','Undersøkes'],['selected','Valgt'],['archived','Lagt bort']];
 let cases=[],states=new Map(),pending=new Set(),polling=false,epoch=0,lastSignature='',ready=false;
 const $=id=>document.getElementById(id);
@@ -64,8 +64,8 @@ $('search').oninput=render;$('grade').onchange=render;
 for(const [id,list] of [['boardView',false],['listView',true]])$(id).onclick=()=>{$('board').classList.toggle('list',list);$('boardView').setAttribute('aria-pressed',!list);$('listView').setAttribute('aria-pressed',list);};
 $('closeDetail').onclick=()=>$('detail').close();
 (async()=>{
- try{const res=await fetch('/kartlegging-es/cases.json');if(!res.ok)throw Error();cases=await res.json();render();await poll();setInterval(poll,2000);}
+ try{const res=await fetch('/es-kartlegging/cases.json');if(!res.ok)throw Error();cases=await res.json();render();await poll();setInterval(poll,2000);}
  catch{$('feedback').textContent='Kunne ikke hente idebanken. Last siden på nytt.';}
- try{const r=await fetch('/kartlegging-es/reports.json');if(!r.ok)throw Error();const reports=await r.json();$('reportCatalog').replaceChildren(el('p',reports.length+' rapportfiler fra årets syretester. Overlapp kobles til samme case.'));for(const r of reports)$('reportCatalog').append(el('div',r.file+(r.caseId?' · Koblet til case':' · Ikke sikkert koblet'),'report'));}
+ try{const r=await fetch('/es-kartlegging/reports.json');if(!r.ok)throw Error();const reports=await r.json();$('reportCatalog').replaceChildren(el('p',reports.length+' rapportfiler fra årets syretester. Overlapp kobles til samme case.'));for(const r of reports)$('reportCatalog').append(el('div',r.file+(r.caseId?' · Koblet til case':' · Ikke sikkert koblet'),'report'));}
  catch{$('reportCatalog').textContent='Rapportoversikten oppdateres.';}
 })();
