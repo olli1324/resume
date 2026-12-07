@@ -3,16 +3,18 @@ const API='/es-kartlegging/api';
 const columns=[['inbox','Idebank'],['discuss','Til diskusjon'],['validate','Undersøkes'],['selected','Valgt'],['archived','Lagt bort']];
 let cases=[],states=new Map(),pending=new Set(),polling=false,epoch=0,lastSignature='',ready=false;
 const noteDrafts=new Map();
+const ratingErrors=new Map();
 let noteEditor=null;
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 function syncMessage(text,error=false){$('sync').textContent=text;$('sync').dataset.error=error;}
 function render(){
- const q=$('search').value.trim().toLocaleLowerCase('nb');const grade=$('grade').value;const year=$('year').value;
- const visible=cases.filter(c=>(!year||c.year===year)&&(!grade||c.grade===grade)&&(!q||[c.name,c.problem,c.solution,c.assessment].join(' ').toLocaleLowerCase('nb').includes(q)));
+ const q=$('search').value.trim().toLocaleLowerCase('nb');const rating=$('rating').value;const year=$('year').value;
+ const visible=cases.filter(c=>(!year||c.year===year)&&(!rating||(rating==='unrated'?states.get(c.id)?.rating==null:states.get(c.id)?.rating===Number(rating)))&&(!q||[c.name,c.problem,c.solution].join(' ').toLocaleLowerCase('nb').includes(q)));
  $('total').textContent=visible.length;
  $('caseCountLabel').textContent='av '+cases.length+' caser';
  const focus=document.activeElement?.dataset?.caseId;
+ const starFocus=$('board').contains(document.activeElement)&&document.activeElement?.dataset?.ratingValue?{id:document.activeElement.closest('[data-rating-id]').dataset.ratingId,value:document.activeElement.dataset.ratingValue}:null;
  $('board').replaceChildren();
  for(const [status,title] of columns){
   const section=el('section',null,'column');section.dataset.status=status;
@@ -21,9 +23,10 @@ function render(){
   const container=el('div',null,'cards');
   for(const c of cards){
    const card=el('article',null,'card');card.dataset.id=c.id;card.draggable=ready&&!pending.has(c.id);card.setAttribute('aria-busy',pending.has(c.id));
-   const badge=el('span',c.grade+' · '+(c.grade==='A'?'Prioriter':c.grade==='B'?'Avklar barriere':c.grade==='C'?'Lavere prioritet':'Uavklart'),'grade');badge.dataset.grade=c.grade;card.append(badge,el('span',c.year==='2026'?'2026':'Tidligere','year-badge'));
+   card.append(el('span',c.year==='2026'?'2026':'Tidligere','year-badge'));
    card.onclick=e=>{if(!e.target.closest('button,select,label,a'))showDetail(c);};
    const heading=el('h3');const open=el('button',c.name,'open');open.onclick=()=>showDetail(c);heading.append(open);card.append(heading,el('p',c.problem));
+   buildRating(c,card);
    if(states.get(c.id)?.notes)card.append(el('small','✎ Felles notat','note-indicator'));
    const label=el('label','Status');const select=el('select');select.dataset.caseId=c.id;select.setAttribute('aria-label','Status for '+c.name);
    for(const [v,t] of columns){const o=el('option',t);o.value=v;select.append(o);}select.value=status;select.disabled=!ready||pending.has(c.id);
@@ -33,11 +36,14 @@ function render(){
   section.ondragover=e=>e.preventDefault();section.ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');if(cases.some(c=>c.id===id)&&ready&&!pending.has(id))move(id,status);};
   section.append(container);$('board').append(section);
  }
+ syncRatingWidgets();
+ if(starFocus){const group=[...$('board').querySelectorAll('[data-rating-id]')].find(g=>g.dataset.ratingId===starFocus.id);group?.querySelector('[data-rating-value="'+starFocus.value+'"]')?.focus({preventScroll:true});}
  if(focus){const s=[...document.querySelectorAll('select[data-case-id]')].find(s=>s.dataset.caseId===focus);s?.focus({preventScroll:true});}
 }
 function showDetail(c){
- const d=$('detailContent');d.replaceChildren(el('span',c.grade+' · '+c.source,'grade'),el('h2',c.name),el('p',c.year==='2026'?'2026 · Fra årets syretestrapporter':'Tidligere · Fra vurderingsdokumentet'));
- for(const [label,text] of [['Problem',c.problem],['Løsning',c.solution],['Vurdering',c.assessment]])d.append(el('h3',label),el('p',text));
+ const d=$('detailContent');d.replaceChildren(el('span',c.source,'source-label'),el('h2',c.name),el('p',c.year==='2026'?'2026 · Fra årets syretestrapporter':'Tidligere · Fra vurderingsdokumentet'));
+ for(const [label,text] of [['Problem',c.problem],['Løsning',c.solution]])d.append(el('h3',label),el('p',text));
+ buildRating(c,d,true);
  buildNoteEditor(c,d);
  if(c.reports?.length)d.append(el('h3','Årets rapporter'),el('p',c.reports.join(' · ')));
  if(c.url){
@@ -52,7 +58,48 @@ function showDetail(c){
   };
   d.append(preview);
  }
- $('detail').showModal();
+ $('detail').showModal();syncRatingWidgets();
+}
+function buildRating(c,container,detail=false){
+ const section=el('section',null,'rating-widget');section.dataset.ratingId=c.id;
+ if(detail)section.append(el('h3','Lagets stjernevurdering'));
+ const group=el('div',null,'rating-stars');group.setAttribute('role','radiogroup');group.setAttribute('aria-label','Stjerner for '+c.name);
+ for(let value=1;value<=5;value++){
+  const button=el('button','☆','star');button.type='button';button.dataset.ratingValue=value;
+  button.setAttribute('role','radio');button.setAttribute('aria-label',value+' av 5 stjerner');
+  button.onclick=()=>setRating(c.id,value);
+  button.onkeydown=e=>{
+   const keys={ArrowRight:Math.min(5,value+1),ArrowUp:Math.min(5,value+1),ArrowLeft:Math.max(1,value-1),ArrowDown:Math.max(1,value-1),Home:1,End:5};
+   if(!(e.key in keys))return;e.preventDefault();group.querySelector('[data-rating-value="'+keys[e.key]+'"]').focus();setRating(c.id,keys[e.key]);
+  };
+  group.append(button);
+ }
+ const caption=el('small',null,'rating-caption');caption.setAttribute('aria-live','polite');const message=el('small',null,'rating-message');message.setAttribute('role','status');section.append(group,caption,message);
+ if(detail){const clear=el('button','Fjern stjernevurdering','clear-rating');clear.type='button';clear.onclick=()=>setRating(c.id,null);section.append(clear);}
+ container.append(section);
+}
+function syncRatingWidgets(){
+ for(const widget of document.querySelectorAll('[data-rating-id]')){
+  const current=states.get(widget.dataset.ratingId),rating=current?.rating;
+  for(const star of widget.querySelectorAll('.star')){
+   const value=Number(star.dataset.ratingValue);star.textContent=rating>=value?'★':'☆';star.classList.toggle('filled',rating>=value);
+   star.setAttribute('aria-checked',rating===value);star.tabIndex=value===(rating||1)?0:-1;star.disabled=!ready||pending.has(widget.dataset.ratingId);
+  }
+  widget.querySelector('.rating-caption').textContent=rating?rating+' av 5 · Felles vurdering':'Ikke vurdert';
+  widget.querySelector('.rating-message').textContent=ratingErrors.get(widget.dataset.ratingId)||'';
+  const clear=widget.querySelector('.clear-rating');if(clear)clear.disabled=!ready||rating==null||pending.has(widget.dataset.ratingId);
+ }
+}
+async function setRating(id,rating){
+ if(pending.has(id)||!states.has(id))return;
+ pending.add(id);epoch++;ratingErrors.delete(id);syncRatingWidgets();$('feedback').textContent='';
+ try{
+  const res=await fetch(API,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,rating,rating_revision:states.get(id).rating_revision||0}),signal:AbortSignal.timeout(10000)});
+  const data=await res.json();if(data.card)states.set(id,data.card);
+  if(!res.ok)throw Error(data.error||'Kunne ikke lagre stjernene. Prøv igjen.');
+  syncMessage('● Stjernevurderingen er lagret for alle');
+ }catch(e){const message=e.name==='TimeoutError'?'Kunne ikke bekrefte stjernevurderingen. Henter felles vurdering på nytt.':e.message;ratingErrors.set(id,message);$('feedback').textContent=message;syncMessage('Stjernevurderingen må kontrolleres',true);}
+ finally{pending.delete(id);epoch++;lastSignature='';render();syncRatingWidgets();await poll();}
 }
 function buildNoteEditor(c,container){
  const current=states.get(c.id),draft=noteDrafts.get(c.id);
@@ -104,7 +151,7 @@ async function poll(){
   const signature=JSON.stringify(data.cards);
   states=new Map(data.cards.map(c=>[c.case_id,c]));ready=true;
   if(signature!==lastSignature){lastSignature=signature;render();}
-  syncNoteEditor();
+  syncNoteEditor();syncRatingWidgets();
   syncMessage('● Felles tavle · Synkronisert '+new Date().toLocaleTimeString('nb-NO'));
  }catch{syncMessage('Frakoblet · Prøver igjen automatisk',true);}finally{polling=false;}
 }
@@ -119,7 +166,7 @@ async function move(id,status){
  }catch(e){$('feedback').textContent=e.name==='TimeoutError'?'Ukjent lagringsresultat. Henter felles status på nytt.':e.message;syncMessage('Endringen må kontrolleres',true);}
  finally{pending.delete(id);epoch++;lastSignature='';render();await poll();}
 }
-$('search').oninput=render;$('grade').onchange=render;$('year').onchange=render;
+$('search').oninput=render;$('rating').onchange=render;$('year').onchange=render;
 for(const [id,list] of [['boardView',false],['listView',true]])$(id).onclick=()=>{$('board').classList.toggle('list',list);$('boardView').setAttribute('aria-pressed',!list);$('listView').setAttribute('aria-pressed',list);};
 $('closeDetail').onclick=()=>$('detail').close();
 $('detail').addEventListener('click',e=>{
